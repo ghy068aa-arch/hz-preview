@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>宅选优品 · 设计师选材商城</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stage: '#EBEAE6',
+            canvas: '#F7F7F7',
+            sidebar: '#F8F8F8',
+            card: '#FFFFFF',
+            ink: '#1F1F1F',
+            muted: '#7A7A7A',
+            coralPill: '#EA7F81',
+            coral: '#D95358',
+            coralTint: '#FDF1F1',
+            line: '#EFEFEF'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #EBEAE6;
+      color: #1F1F1F;
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 柔和纯白卡片浮层质感 */
+    .soft-card {
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+    }
+
+    .brand-card {
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .brand-card:active {
+      transform: scale(0.985);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    /* 手机真机外框质感 */
+    .phone-frame {
+      box-shadow:
+        0 32px 72px -18px rgba(31, 31, 31, 0.2),
+        0 10px 26px -8px rgba(31, 31, 31, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(28px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .animate-slide-right {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @keyframes progressPlay {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .animate-video-progress {
+      animation: progressPlay 10s linear infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen w-full flex items-center justify-center p-0 sm:p-5 overflow-x-hidden">
+
+  <!-- ==================== 390×830 微信小程序真机框架 ==================== -->
+  <div class="phone-frame relative w-full sm:w-[390px] h-screen sm:h-[830px] bg-canvas sm:rounded-[40px] sm:border-[7px] sm:border-[#1E1E1E] overflow-hidden flex flex-col select-none">
+
+    <!-- 1. iOS 状态栏 + 微信小程序标准顶栏（居中动态标题 + 右侧胶囊） -->
+    <header class="bg-white shrink-0 z-20 border-b border-line">
+      <!-- 状态栏 -->
+      <div class="hidden sm:flex px-6 pt-2.5 pb-1 items-center justify-between text-[12px] font-semibold text-ink tabular-nums">
+        <span>09:41</span>
+        <div class="w-[82px] h-[20px] bg-[#1A1A1A] rounded-full"></div>
+        <div class="flex items-center gap-1.5">
+          <!-- 信号 -->
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor">
+            <rect x="0" y="6.5" width="2.2" height="3.5" rx="0.6"/>
+            <rect x="3.5" y="4.5" width="2.2" height="5.5" rx="0.6"/>
+            <rect x="7" y="2.2" width="2.2" height="7.8" rx="0.6"/>
+            <rect x="10.5" y="0" width="2.2" height="10" rx="0.6"/>
+          </svg>
+          <!-- Wi-Fi -->
+          <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M1.5 4.2C5.2 0.8 10.8 0.8 14.5 4.2"/>
+            <path d="M4.2 7C6.4 5 9.6 5 11.8 7"/>
+            <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <!-- 电池 -->
+          <svg width="21" height="10" viewBox="0 0 23 11" fill="none">
+            <rect x="0.8" y="1" width="18.2" height="9" rx="2.2" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="2.6" y="2.8" width="13.2" height="5.4" rx="1" fill="currentColor"/>
+            <path d="M21 3.8V7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 微信导航栏（居中标题 + 右侧官方胶囊） -->
+      <div class="relative h-[44px] px-4 flex items-center justify-center">
+        <h1 id="navTitle" class="text-[16px] font-semibold text-ink tracking-[0.01em] truncate max-w-[200px]">宅选优品</h1>
+
+        <!-- 微信右上角官方胶囊按钮 (••• | ⊙) -->
+        <div class="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center h-[30px] px-2.5 rounded-full border border-[#E5E5E5] bg-white/95 gap-2.5">
+          <button onclick="openAdvisorChat(null)" title="联系选品顾问" class="flex items-center gap-[2.5px] py-1 hover:opacity-60 transition">
+            <span class="w-[3.2px] h-[3.2px] rounded-full bg-ink"></span>
+            <span class="w-[4.6px] h-[4.6px] rounded-full bg-ink"></span>
+            <span class="w-[3.2px] h-[3.2px] rounded-full bg-ink"></span>
+          </button>
+          <span class="w-[1px] h-3.5 bg-[#E5E5E5]"></span>
+          <button onclick="showToast('宅选优品 · 杭州设计师选材商城')" title="小程序信息" class="w-4 h-4 rounded-full border-[1.6px] border-ink flex items-center justify-center hover:opacity-60 transition">
+            <span class="w-[5px] h-[5px] rounded-full bg-ink"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 主内容视图容器 -->
+    <main id="mainContainer" class="flex-1 overflow-hidden relative bg-canvas">
+      <!-- 动态渲染当前 Tab -->
+      <div id="tabView" class="w-full h-full"></div>
+    </main>
+
+    <!-- 3. 严格 5 底部 Tab 导航栏：首页 / 主材/硬装 / 全屋定制 / 家具 / 我的 -->
+    <nav class="bg-white border-t border-line px-1 pt-1.5 pb-4 sm:pb-5 grid grid-cols-5 shrink-0 z-20">
+      <!-- Tab 1: 首页 -->
+      <button onclick="switchTab('home')" id="tabBtn-home" class="flex flex-col items-center justify-center gap-1 py-0.5 transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5.2 9.5V19.5a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1V9.5"/>
+          <path d="M9.8 20.5v-5.5h4.4v5.5"/>
+        </svg>
+        <span class="text-[10px] leading-none">首页</span>
+      </button>
+
+      <!-- Tab 2: 主材/硬装 -->
+      <button onclick="switchTab('materials')" id="tabBtn-materials" class="flex flex-col items-center justify-center gap-1 py-0.5 transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20h16"/>
+          <path d="M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/>
+          <path d="M15 10h3a1 1 0 0 1 1 1v9"/>
+          <path d="M9 8h3M9 12h3M9 16h3"/>
+        </svg>
+        <span class="text-[10px] leading-none">主材定制</span>
+      </button>
+
+      <!-- Tab 3: 全屋定制 -->
+      <button onclick="switchTab('furniture')" id="tabBtn-furniture" class="flex flex-col items-center justify-center gap-1 py-0.5 transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 11V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V11"/><path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/><path d="M5.5 18v2.2M18.5 18v2.2"/>
+        </svg>
+        <span class="text-[10px] leading-none">家具</span>
+      </button>
+
+      <!-- Tab 4: 家具 -->
+      <button onclick="switchTab('factory')" id="tabBtn-factory" class="flex flex-col items-center justify-center gap-1 py-0.5 transition">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20V9l6 3V9l6 3V5h3a1 1 0 0 1 1 1v14z"/><path d="M3 20h18"/><path d="M8 16h2M13 16h2"/>
+        </svg>
+        <span class="text-[10px] leading-none">工厂</span>
+      </button>
+
+      <!-- Tab 5: 我的 -->
+      <button onclick="switchTab('me')" id="tabBtn-me" class="flex flex-col items-center justify-center gap-1 py-0.5 transition relative">
+        <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.8"/>
+          <path d="M4.5 20c.5-3.6 3.7-5.6 7.5-5.6s7 2 7.5 5.6"/>
+        </svg>
+        <span class="text-[10px] leading-none">我的</span>
+        <span id="meBadge" class="absolute top-0 right-3.5 min-w-[15px] h-[15px] px-1 rounded-full bg-coral text-white text-[9px] font-semibold flex items-center justify-center tabular-nums">2</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 交互浮层容器 ==================== -->
+    <!-- 一级浮层：品牌馆商品列表 / 特价专场 / 商品详情 -->
+    <div id="primarySheet" class="hidden absolute inset-0 z-30 bg-canvas flex flex-col animate-slide-right"></div>
+
+    <!-- 二级浮层：从品牌馆进入的商品详情 -->
+    <div id="secondarySheet" class="hidden absolute inset-0 z-40 bg-canvas flex flex-col animate-slide-up"></div>
+
+    <!-- 专属选品顾问实时对话抽屉 -->
+    <div id="advisorDrawer" class="hidden absolute inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex flex-col justify-end animate-fade-in">
+      <div class="bg-canvas rounded-t-[26px] h-[82%] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+        <!-- 顶栏 -->
+        <div class="bg-white px-4 py-3.5 border-b border-line flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center relative">
+              陈
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+            </div>
+            <div>
+              <div class="text-[13px] font-semibold text-ink">陈顾问 · 杭州选材专员</div>
+              <div class="text-[10px] text-muted">实时核查杭州展厅现货 · 60秒内响应</div>
+            </div>
+          </div>
+          <button onclick="closeAdvisorChat()" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center text-sm">✕</button>
+        </div>
+
+        <!-- 对话区 -->
+        <div id="advisorMessages" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3"></div>
+
+        <!-- 快捷提问 -->
+        <div class="px-3.5 py-2 bg-canvas border-t border-line flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <button onclick="sendQuickAdvisorText('这款杭州展厅有现货吗？明天可以预约看实物吗？')" class="px-2.5 py-1 rounded-full bg-white border border-[#E6E6E6] text-[10px] text-ink shrink-0">展厅有现货吗？约看样</button>
+          <button onclick="sendQuickAdvisorText('麻烦现场拍一段10秒自然光细节视频发我')" class="px-2.5 py-1 rounded-full bg-white border border-[#E6E6E6] text-[10px] text-ink shrink-0">拍现场细节视频</button>
+          <button onclick="sendQuickAdvisorText('杭州同城配送和搬运安装怎么安排？')" class="px-2.5 py-1 rounded-full bg-white border border-[#E6E6E6] text-[10px] text-ink shrink-0">同城送装安排</button>
+        </div>
+
+        <!-- 输入区 -->
+        <div class="bg-white px-3.5 py-2.5 pb-5 border-t border-line flex items-center gap-2 shrink-0">
+          <input id="advisorInput" type="text" placeholder="输入尺寸、库存核查或约看样时间..." onkeydown="if(event.key==='Enter') sendAdvisorMessage()" class="flex-1 bg-canvas border border-[#E6E6E6] rounded-full px-3.5 py-2 text-xs text-ink placeholder:text-muted/75 focus:outline-none focus:border-coral" />
+          <button onclick="sendAdvisorMessage()" class="px-4 py-2 rounded-full bg-coral text-white text-xs font-medium shrink-0 hover:opacity-90">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻量弹窗（10秒实拍质检 / 预约看样 / 收藏列表） -->
+    <div id="modalOverlay" class="hidden absolute inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3 animate-fade-in">
+      <div id="modalContent" class="w-full bg-white rounded-[24px] shadow-2xl overflow-hidden max-h-[85%] flex flex-col animate-slide-up"></div>
+    </div>
+
+    <!-- 全局轻量 Toast -->
+    <div id="toastEl" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-[60] max-w-[82%] px-4 py-2 rounded-full bg-ink/90 text-white text-[11px] font-medium shadow-lg text-center pointer-events-none whitespace-nowrap"></div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 纯矢量建筑 / 家居 / 建材 SVG 作品渲染器（零外部图片依赖，高审美留白）
+       ========================================================================= */
+    let svgSeq = 0;
+
+    function renderArtSVG(type, aspect = '4:3') {
+      svgSeq += 1;
+      const u = `a${svgSeq}`;
+      const isTall = aspect === '3:4';
+      const vb = isTall ? '0 0 240 296' : '0 0 240 176';
+      const yOff = isTall ? 52 : 0;
+
+      const base = `
+        <defs>
+          <linearGradient id="bg_${u}" x1="0" y1="0" x2="0.7" y2="1">
+            <stop offset="0%" stop-color="#F7F6F4"/>
+            <stop offset="100%" stop-color="#ECEAE6"/>
+          </linearGradient>
+          <radialGradient id="gl_${u}" cx="35%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ECEAE6" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wd_${u}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7B573A"/>
+            <stop offset="100%" stop-color="#4A311E"/>
+          </linearGradient>
+          <linearGradient id="lt_${u}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#BD8C65"/>
+            <stop offset="100%" stop-color="#916241"/>
+          </linearGradient>
+          <linearGradient id="st_${u}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FAF9F7"/>
+            <stop offset="55%" stop-color="#EAE6DF"/>
+            <stop offset="100%" stop-color="#DAD4C9"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="${isTall ? 296 : 176}" fill="url(#bg_${u})"/>
+        <rect width="240" height="${isTall ? 296 : 176}" fill="url(#gl_${u})"/>
+        <line x1="0" y1="${134 + yOff}" x2="240" y2="${134 + yOff}" stroke="#E0DDD7" stroke-width="0.7"/>
+        <ellipse cx="120" cy="${146 + yOff}" rx="82" ry="9" fill="#1F1F1F" opacity="0.06"/>
+      `;
+
+      const shapes = {
+        sofa: `
+          <g transform="translate(0,${yOff})">
+            <rect x="26" y="64" width="188" height="62" rx="18" fill="url(#lt_${u})"/>
+            <rect x="34" y="52" width="84" height="42" rx="14" fill="#C99A74" stroke="#9B6E4C" stroke-width="0.6"/>
+            <rect x="122" y="52" width="84" height="42" rx="14" fill="#C2926C" stroke="#9B6E4C" stroke-width="0.6"/>
+            <rect x="22" y="76" width="24" height="50" rx="10" fill="#A57450"/>
+            <rect x="194" y="76" width="24" height="50" rx="10" fill="#A57450"/>
+            <rect x="44" y="90" width="152" height="36" rx="10" fill="#D1A37E"/>
+            <line x1="120" y1="91" x2="120" y2="125" stroke="#996B49" stroke-width="0.9"/>
+            <rect x="42" y="126" width="4" height="12" rx="1.5" fill="#1F1F1F"/>
+            <rect x="194" y="126" width="4" height="12" rx="1.5" fill="#1F1F1F"/>
+            <rect x="52" y="68" width="22" height="19" rx="5" fill="#FFFFFF" stroke="#E5E1DA" stroke-width="0.7" transform="rotate(-7 52 68)"/>
+          </g>`,
+        sofa_cream: `
+          <g transform="translate(0,${yOff})">
+            <rect x="24" y="66" width="192" height="60" rx="20" fill="#FAF8F4" stroke="#DDD8CE" stroke-width="1"/>
+            <rect x="32" y="54" width="86" height="42" rx="15" fill="#FFFFFF" stroke="#E2DDD4" stroke-width="0.8"/>
+            <rect x="122" y="54" width="86" height="42" rx="15" fill="#F6F3EC" stroke="#E2DDD4" stroke-width="0.8"/>
+            <rect x="40" y="92" width="160" height="34" rx="12" fill="#FFFFFF" stroke="#E2DDD4" stroke-width="0.8"/>
+            <line x1="120" y1="93" x2="120" y2="125" stroke="#DDD8CE" stroke-width="1"/>
+            <rect x="44" y="126" width="152" height="7" rx="3" fill="#2A2927"/>
+            <rect x="158" y="70" width="22" height="19" rx="5" fill="#D95358" opacity="0.82" transform="rotate(8 158 70)"/>
+          </g>`,
+        table: `
+          <g transform="translate(0,${yOff})">
+            <ellipse cx="120" cy="76" rx="86" ry="17" fill="#D8D2C6"/>
+            <ellipse cx="120" cy="72" rx="86" ry="16" fill="url(#st_${u})" stroke="#CCC5B8" stroke-width="0.8"/>
+            <path d="M56 70 Q94 65 132 74 T184 69" fill="none" stroke="#C2B9AA" stroke-width="0.9"/>
+            <rect x="74" y="86" width="25" height="54" rx="12" fill="url(#st_${u})" stroke="#CBC3B5" stroke-width="0.8"/>
+            <rect x="141" y="86" width="25" height="54" rx="12" fill="url(#st_${u})" stroke="#CBC3B5" stroke-width="0.8"/>
+            <path d="M113 67 C113 57 127 57 127 67 Z" fill="#D95358" opacity="0.72"/>
+          </g>`,
+        bed: `
+          <g transform="translate(0,${yOff})">
+            <rect x="34" y="40" width="172" height="56" rx="5" fill="url(#wd_${u})"/>
+            <rect x="46" y="52" width="70" height="34" rx="7" fill="#FFFFFF" stroke="#E5E1DA" stroke-width="0.8"/>
+            <rect x="124" y="52" width="70" height="34" rx="7" fill="#F5F3EF" stroke="#E5E1DA" stroke-width="0.8"/>
+            <rect x="28" y="90" width="184" height="32" rx="6" fill="#FFFFFF" stroke="#E0DCD4" stroke-width="0.9"/>
+            <path d="M28 105 Q120 112 212 103 L212 122 Q120 126 28 122 Z" fill="#E3DDD3"/>
+            <rect x="24" y="120" width="192" height="12" rx="2.5" fill="url(#wd_${u})"/>
+            <rect x="56" y="132" width="128" height="7" rx="2" fill="#1F1F1F" opacity="0.7"/>
+          </g>`,
+        chair: `
+          <g transform="translate(0,${yOff})">
+            <path d="M74 44 C74 36 166 36 166 44 L172 92 C172 100 68 100 68 92 Z" fill="url(#wd_${u})"/>
+            <rect x="80" y="48" width="80" height="44" rx="9" fill="url(#lt_${u})"/>
+            <rect x="66" y="94" width="108" height="22" rx="8" fill="#9E6E4B"/>
+            <path d="M84 116 L74 142 M156 116 L166 142 M82 130 L158 130" stroke="#1F1F1F" stroke-width="2.6" stroke-linecap="round"/>
+          </g>`,
+        sideboard: `
+          <g transform="translate(0,${yOff})">
+            <rect x="30" y="58" width="180" height="64" rx="3" fill="url(#wd_${u})"/>
+            <rect x="38" y="66" width="50" height="48" rx="1.5" fill="#23201E" opacity="0.6"/>
+            <rect x="95" y="66" width="50" height="48" rx="1.5" fill="#23201E" opacity="0.6"/>
+            <rect x="152" y="66" width="50" height="48" rx="1.5" fill="#6F4C31"/>
+            <g stroke="#FFFFFF" stroke-width="0.8" opacity="0.28">
+              <line x1="48" y1="66" x2="48" y2="114"/><line x1="58" y1="66" x2="58" y2="114"/><line x1="68" y1="66" x2="68" y2="114"/><line x1="78" y1="66" x2="78" y2="114"/>
+              <line x1="105" y1="66" x2="105" y2="114"/><line x1="115" y1="66" x2="115" y2="114"/><line x1="125" y1="66" x2="125" y2="114"/><line x1="135" y1="66" x2="135" y2="114"/>
+            </g>
+            <circle cx="163" cy="90" r="2.2" fill="#E0BE8B"/>
+            <line x1="48" y1="122" x2="44" y2="142" stroke="#3D2719" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="192" y1="122" x2="196" y2="142" stroke="#3D2719" stroke-width="3.4" stroke-linecap="round"/>
+          </g>`,
+        rug: `
+          <g transform="translate(0,${yOff})">
+            <polygon points="46,52 204,52 186,138 30,138" fill="#E9E4DB" stroke="#D3CCC0" stroke-width="0.9"/>
+            <polygon points="54,60 194,60 178,130 40,130" fill="#F4F1EB"/>
+            <path d="M62 80 Q112 68 154 96 T174 118" fill="none" stroke="#EA7F81" stroke-width="5" opacity="0.45" stroke-linecap="round"/>
+            <circle cx="96" cy="102" r="16" fill="#D4CBC0" opacity="0.48"/>
+            <ellipse cx="152" cy="92" rx="11" ry="16" fill="#4E3B2D"/>
+          </g>`,
+        tile: `
+          <g transform="translate(0,${yOff})">
+            <rect x="44" y="22" width="112" height="122" rx="2.5" fill="url(#st_${u})" stroke="#CBC4B8" stroke-width="1"/>
+            <path d="M52 44 Q92 58 116 36 T150 64" fill="none" stroke="#BEB6A8" stroke-width="1.3"/>
+            <path d="M48 90 Q86 78 116 108 T152 122" fill="none" stroke="#9B7B5C" stroke-width="1.1" opacity="0.45"/>
+            <path d="M76 24 Q98 72 70 140" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.75"/>
+            <rect x="132" y="62" width="64" height="82" rx="2.5" fill="#2A2826"/>
+            <path d="M138 84 Q162 96 188 78 M140 118 Q168 108 190 128" fill="none" stroke="#F7F6F3" stroke-width="1" opacity="0.4"/>
+          </g>`,
+        floor: `
+          <g transform="translate(0,${yOff})" stroke="#FFFFFF" stroke-width="1">
+            <polygon points="36,40 96,68 82,86 22,58" fill="#D8BC98"/>
+            <polygon points="96,68 156,40 170,58 110,86" fill="#BE9870"/>
+            <polygon points="156,40 216,68 202,86 142,58" fill="#CEAB84"/>
+            <polygon points="36,76 96,104 82,122 22,94" fill="#C7A37B"/>
+            <polygon points="96,104 156,76 170,94 110,122" fill="#E3C9A8"/>
+            <polygon points="156,76 216,104 202,122 142,94" fill="#B58D64"/>
+            <polygon points="96,32 156,60 142,78 82,50" fill="#E6D0B4"/>
+          </g>`,
+        cabinet: `
+          <g transform="translate(0,${yOff})">
+            <rect x="28" y="26" width="184" height="114" rx="3" fill="#FFFFFF" stroke="#DDD8D0" stroke-width="1"/>
+            <rect x="34" y="32" width="52" height="102" fill="#E7E1D7"/>
+            <rect x="90" y="32" width="56" height="48" fill="#3B3734"/>
+            <rect x="90" y="84" width="56" height="50" fill="#EFEBE4"/>
+            <rect x="150" y="32" width="56" height="102" fill="url(#wd_${u})"/>
+            <line x1="94" y1="80" x2="142" y2="80" stroke="#F5C982" stroke-width="2"/>
+            <line x1="158" y1="74" x2="158" y2="96" stroke="#E2C49A" stroke-width="1.6" stroke-linecap="round"/>
+          </g>`,
+        sanitary: `
+          <g transform="translate(0,${yOff})">
+            <rect x="66" y="32" width="72" height="94" rx="18" fill="#FFFFFF" stroke="#D8D4CE" stroke-width="1.1"/>
+            <rect x="66" y="32" width="72" height="20" rx="8" fill="#F2F0EC" stroke="#D8D4CE" stroke-width="0.9"/>
+            <path d="M66 76 L166 76 C182 76 182 114 156 130 L84 130 C70 130 66 116 66 102 Z" fill="#FFFFFF" stroke="#D8D4CE" stroke-width="1.1"/>
+            <ellipse cx="136" cy="81" rx="32" ry="7.5" fill="#F0EEEA"/>
+            <circle cx="152" cy="97" r="2.6" fill="#D95358"/>
+          </g>`,
+        door: `
+          <g transform="translate(0,${yOff})">
+            <rect x="34" y="18" width="172" height="126" fill="#EAE6DF"/>
+            <rect x="82" y="18" width="76" height="126" fill="#FFFFFF" stroke="#1F1F1F" stroke-width="1.4"/>
+            <rect x="142" y="82" width="9" height="2.6" rx="1.2" fill="#1F1F1F"/>
+            <line x1="96" y1="18" x2="96" y2="144" stroke="#B68B60" stroke-width="0.9" opacity="0.55"/>
+          </g>`,
+        window: `
+          <g transform="translate(0,${yOff})">
+            <rect x="42" y="24" width="156" height="116" rx="3" fill="#2A2D30"/>
+            <rect x="50" y="32" width="66" height="100" fill="#DDE7EE"/>
+            <rect x="124" y="32" width="66" height="100" fill="#E6EEF4"/>
+            <path d="M56 54 L94 36 M62 84 L110 56" stroke="#FFFFFF" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+            <rect x="128" y="76" width="3" height="14" rx="1.2" fill="#1F1F1F"/>
+          </g>`,
+        light: `
+          <g transform="translate(0,${yOff})">
+            <line x1="78" y1="12" x2="78" y2="64" stroke="#1F1F1F" stroke-width="1.1"/>
+            <line x1="162" y1="12" x2="162" y2="64" stroke="#1F1F1F" stroke-width="1.1"/>
+            <rect x="52" y="64" width="136" height="18" rx="9" fill="#FFFDF8" stroke="#D8CCB9" stroke-width="1"/>
+            <rect x="52" y="60" width="136" height="5" rx="2.5" fill="#9E744B"/>
+            <ellipse cx="120" cy="86" rx="76" ry="26" fill="#E7C284" opacity="0.24"/>
+          </g>`,
+        teahouse: `
+          <g transform="translate(0,${yOff})">
+            <rect x="26" y="24" width="188" height="114" rx="4" fill="#F2ECE2" stroke="#DCD3C4" stroke-width="1"/>
+            <circle cx="120" cy="70" r="30" fill="#FAF7F1" stroke="#8C6239" stroke-width="1.5"/>
+            <rect x="52" y="102" width="136" height="10" rx="2" fill="url(#wd_${u})"/>
+            <rect x="64" y="112" width="8" height="24" fill="#4A311E"/>
+            <rect x="168" y="112" width="8" height="24" fill="#4A311E"/>
+            <ellipse cx="120" cy="98" rx="10" ry="5" fill="#3B3734"/>
+          </g>`,
+        curtain: `
+          <g transform="translate(0,${yOff})">
+            <line x1="32" y1="24" x2="208" y2="24" stroke="#1F1F1F" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M40 24 Q54 84 44 140 L84 140 Q74 84 86 24 Z" fill="#DCD5CA" stroke="#C7BEB0" stroke-width="0.8"/>
+            <path d="M154 24 Q166 84 156 140 L196 140 Q186 84 198 24 Z" fill="#DCD5CA" stroke="#C7BEB0" stroke-width="0.8"/>
+            <rect x="86" y="24" width="68" height="114" fill="#FFFFFF" opacity="0.72"/>
+          </g>`,
+        hardware: `
+          <g transform="translate(0,${yOff})">
+            <rect x="52" y="34" width="44" height="106" rx="8" fill="#23211E"/>
+            <circle cx="74" cy="56" r="8.5" fill="none" stroke="#C59B65" stroke-width="1.8"/>
+            <rect x="120" y="52" width="68" height="68" rx="5" fill="#FFFFFF" stroke="#DCD8D2" stroke-width="1.1"/>
+            <line x1="154" y1="52" x2="154" y2="120" stroke="#EFEFEF" stroke-width="1"/>
+            <rect x="130" y="96" width="14" height="2.4" rx="1.2" fill="#D95358"/>
+            <rect x="164" y="96" width="14" height="2.4" rx="1.2" fill="#1F1F1F"/>
+          </g>`
+      };
+
+      return `<svg viewBox="${vb}" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">${base}${shapes[type] || shapes.sofa}</svg>`;
+    }
+
+    /* =========================================================================
+       2. 品牌自定义矢量徽标渲染器（精准还原参考图清爽品牌卡片气质）
+       ========================================================================= */
+    function renderBrandLogo(brand) {
+      const m = brand.logoStyle;
+
+      if (m === 'eagle') {
+        return `
+          <div class="flex flex-col items-center justify-center gap-1">
+            <div class="w-10 h-10 rounded-lg bg-[#C8161D] flex items-center justify-center shadow-sm">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="#FFFFFF">
+                <path d="M6 10c4-4 11-5 17-2l-5 3 8 4-9 2 4 7H9l3-7-6-7z"/>
+              </svg>
+            </div>
+            <div class="text-[19px] font-bold tracking-[0.06em] text-ink leading-tight">鹰牌陶瓷</div>
+            <div class="text-[10px] text-muted tracking-[0.1em]">${brand.tagline}</div>
+          </div>`;
+      }
+      if (m === 'mengzhijia') {
+        return `
+          <div class="flex flex-col items-center justify-center gap-1">
+            <svg width="42" height="24" viewBox="0 0 48 26" fill="none">
+              <path d="M6 23L19 4h7L13 23H6z" fill="#E35920"/>
+              <path d="M22 23L35 4h7v19h-6V12l-7 11h-7z" fill="#E35920"/>
+            </svg>
+            <div class="text-[18px] font-bold tracking-[0.03em] text-ink leading-tight">梦之家<span class="font-medium">瓷砖</span></div>
+            <div class="text-[10px] text-muted tracking-[0.14em]">${brand.tagline}</div>
+          </div>`;
+      }
+      if (m === 'dajiaolu') {
+        return `
+          <div class="flex items-center justify-center border-[1.5px] border-[#C62828] rounded-md overflow-hidden">
+            <div class="bg-[#C62828] px-2.5 py-2 flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
+                <path d="M10 8l3 6m9-6l-3 6M7 6l6 4m12-4l-6 4"/>
+                <path d="M12 15c1-2 7-2 8 0l-1 8-3 3-3-3-1-8z" fill="#FFFFFF" fill-opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="bg-[#C62828] text-white pr-3 pl-1 py-1.5 text-left border-l border-white/25">
+              <div class="text-[17px] font-bold leading-none tracking-[0.06em]">大角鹿</div>
+              <div class="text-[9px] mt-1 tracking-[0.08em] text-white/95">超耐磨大理石瓷砖</div>
+            </div>
+          </div>`;
+      }
+      if (m === 'jinsiyuma') {
+        return `
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-[28px] font-serif font-bold italic text-[#D96B27] leading-none">K</span>
+            <div class="text-left">
+              <div class="text-[18px] font-bold text-[#C8662B] tracking-[0.06em] leading-none">金丝玉玛<span class="text-[11px] font-medium ml-1">瓷砖</span></div>
+              <div class="text-[9px] font-semibold text-[#C8662B]/85 tracking-[0.16em] mt-1">KINSYOMA</div>
+            </div>
+          </div>`;
+      }
+      if (m === 'kito') {
+        return `
+          <div class="flex flex-col items-center justify-center">
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-[19px] font-black text-[#8B1A1A] tracking-tight">KITO</span>
+              <span class="text-[16px] font-bold text-[#8B1A1A]">金意陶·瓷砖</span>
+            </div>
+            <div class="text-[10px] text-ink/80 tracking-[0.16em] mt-1">${brand.tagline}</div>
+          </div>`;
+      }
+      if (m === 'tomura') {
+        return `
+          <div class="flex flex-col items-center justify-center">
+            <div class="text-[22px] font-extrabold tracking-[0.08em] text-[#355A4B] leading-none">
+              T<span class="inline-block w-4 h-4 rounded-full border-[3.5px] border-[#355A4B] align-[-2px] mx-[1px]"></span>MURA
+            </div>
+            <div class="text-[13px] font-bold tracking-[0.12em] text-[#355A4B] mt-1">陶木然瓷砖</div>
+          </div>`;
+      }
+      if (m === 'oppolia') {
+        return `
+          <div class="flex flex-col items-center justify-center">
+            <div class="flex items-center gap-2 text-[#2E3840]">
+              <span class="text-[17px] font-bold tracking-[0.06em]">OPPOLIΛ</span>
+              <span class="text-[16px] font-semibold tracking-[0.14em]">欧铂丽</span>
+            </div>
+            <div class="text-[10px] text-[#4C565E] tracking-[0.34em] mt-1.5">${brand.tagline}</div>
+          </div>`;
+      }
+      if (m === 'schmidt') {
+        return `
+          <div class="flex flex-col items-center justify-center">
+            <div class="flex items-center gap-2 text-[#2C2C2C]">
+              <span class="text-[19px] font-bold tracking-[0.06em]">SCHM<span class="relative inline-block">I<span class="w-1.5 h-1.5 rounded-full bg-[#D9383A] absolute -top-1 left-1/2 -translate-x-1/2"></span></span>DT</span>
+              <span class="text-[17px] font-bold">司米</span>
+            </div>
+            <div class="text-[10px] text-muted tracking-[0.32em] mt-1.5">${brand.tagline}</div>
+          </div>`;
+      }
+      if (m === 'senxiangju') {
+        return `
+          <div class="flex items-center justify-center gap-2">
+            <div class="w-8 h-8 rounded bg-[#4BA347] flex items-center justify-center text-white font-bold text-sm">木</div>
+            <div class="text-[21px] font-bold text-[#4BA347] tracking-[0.06em]">森湘居</div>
+            <div class="text-left leading-tight">
+              <div class="text-[8px] font-semibold text-[#E8832A] tracking-wider">SENG XIANGJU</div>
+              <div class="text-[10px] font-bold text-[#4BA347]">全屋定制</div>
+            </div>
+          </div>`;
+      }
+
+      // 通用高端品牌排版锁（根据品牌色与英文副标自动生成精致标牌）
+      const accent = brand.accent || '#1F1F1F';
+      return `
+        <div class="flex flex-col items-center justify-center text-center px-3">
+          ${brand.en ? `<div class="text-[11px] font-bold tracking-[0.22em] uppercase mb-0.5" style="color:${accent}">${brand.en}</div>` : ''}
+          <div class="text-[18px] font-bold tracking-[0.06em] text-ink leading-snug">${brand.name}</div>
+          <div class="text-[10px] text-muted tracking-[0.08em] mt-1">${brand.tagline}</div>
+        </div>`;
+    }
+
+    /* =========================================================================
+       3. 完整品牌数据库：主材/硬装（10类） + 全屋定制（9类）
+       ========================================================================= */
+    const MATERIAL_BRANDS = {
+      '瓷砖': [
+        { id: 'b-eagle', name: '鹰牌陶瓷', en: 'EAGLE', logoStyle: 'eagle', tagline: '创于1974 · 中国佛山', pill: '6款特价现货', art: 'tile', desc: '杭州展厅撤样与工程同批现货，佛山原厂优等品，750×1500/900×1800 大板现货直提。' },
+        { id: 'b-mzj', name: '梦之家瓷砖', en: 'MENGZHIJIA', logoStyle: 'mengzhijia', tagline: '上市企业国民品牌', pill: '4款特价', art: 'tile', desc: '主打奶油风柔光素色砖与微水泥系列，杭州仓现货齐全，同缸号无色差。' },
+        { id: 'b-djl', name: '大角鹿超耐磨瓷砖', en: 'DAJIAOLU', logoStyle: 'dajiaolu', tagline: '超耐磨大理石瓷砖', pill: '5款现货', art: 'tile', desc: '国家专利超耐磨钻石釉技术，高质感连纹大理石，适合大平层与商业工装。' },
+        { id: 'b-jsym', name: '金丝玉玛瓷砖', en: 'KINSYOMA', logoStyle: 'jinsiyuma', tagline: '奢石质感 · 现代轻奢', pill: '3款展厅样', art: 'tile', desc: '主打K金轻奢背景墙与大规格奢石岩板，展厅拆样价格直降 65%。' },
+        { id: 'b-kito', name: 'KITO 金意陶·瓷砖', en: 'KITO', logoStyle: 'kito', tagline: '用质感 造生活', pill: '5款特价现货', art: 'tile', desc: '质感仿古砖与微水泥素色砖代表品牌，设计师全案高频选用。' },
+        { id: 'b-tomura', name: 'TOMURA 陶木然瓷砖', en: 'TOMURA', logoStyle: 'tomura', tagline: '原木肌理 · 意式极简', pill: '4款现货', art: 'tile', desc: '专注高仿真木纹砖与哑光肌理砖，全通体坯体，无缝通铺效果出众。' }
+      ],
+      '木地板': [
+        { id: 'b-sx', name: '圣象地板', en: 'POWER DEKOR', accent: '#1B6E3D', tagline: '多层实木 · 地暖专供', pill: '4款特价', art: 'floor', desc: '欧洲白橡三层实木与强化复合工程余货，杭州仓现货可拆单间拿货。' },
+        { id: 'b-dzr', name: '大自然地板', en: 'NATURE', accent: '#2D6A4F', tagline: '原木臻选 · ENF级环保', pill: '5款现货', art: 'floor', desc: '北美黑胡桃与柚木纯实木地板，展厅撤样及尾批特价直供设计师。' },
+        { id: 'b-flge', name: '菲林格尔', en: 'VOHRINGER', accent: '#B8332A', tagline: '始于1921 · 德系工艺', pill: '3款特价', art: 'floor', desc: '德系人字拼与鱼骨拼锁扣地板，适合中古风与极简全案项目。' },
+        { id: 'b-sy', name: '世友地板', en: 'SHIYU', accent: '#8C5A32', tagline: '钛晶面抗刮痕实木', pill: '3款现货', art: 'floor', desc: '江浙沪本土大厂直供，全实木地热稳定王系列现货充足。' }
+      ],
+      '橱柜': [
+        { id: 'b-jp', name: '金牌厨柜', en: 'GOLDENHOME', accent: '#C68B2C', tagline: '更专业的高端厨柜', pill: '3套展厅样柜', art: 'cabinet', desc: '杭州闭店展厅整套样柜清样（含烤漆门板与岩板台面），可按尺寸改制安装。' },
+        { id: 'b-zb', name: '志邦厨柜', en: 'ZBOM', accent: '#B83B35', tagline: '专注厨房更懂生活', pill: '2套特价样柜', art: 'cabinet', desc: '极简肤感PET与高光烤漆橱柜样套，含拉篮与阻尼五金，性价比极高。' },
+        { id: 'b-olo', name: '我乐家居', en: 'OLO', accent: '#1F1F1F', tagline: '设计让家更美', pill: '3套清样', art: 'cabinet', desc: '主打原创设计感门型与高端岛台橱柜，展厅实物样套 3.5 折起。' }
+      ],
+      '卫浴': [
+        { id: 'b-arrow', name: '箭牌卫浴', en: 'ARROW', accent: '#005BAC', tagline: '人文卫浴 · 智能洁具', pill: '6款展厅样机', art: 'sanitary', desc: '闭店展厅未通水智能马桶、实木岩板浴室柜与恒温花洒，配件齐全。' },
+        { id: 'b-jomoo', name: '九牧厨卫', en: 'JOMOO', accent: '#0068B7', tagline: '数智卫浴领导品牌', pill: '5款特价', art: 'sanitary', desc: '轻智能马桶、枪灰钢琴键花洒与静音地漏工程现货，品质过硬。' },
+        { id: 'b-hegii', name: '恒洁卫浴', en: 'HEGII', accent: '#0D47A1', tagline: '质美中国 · 全卫空间', pill: '4款现货', art: 'sanitary', desc: 'Q9系列智能一体机与极简壁挂马桶展厅撤样，现场通电验机。' },
+        { id: 'b-kohler', name: '科勒', en: 'KOHLER', accent: '#1F1F1F', tagline: '始于1873 · 优雅生活', pill: '3款孤品特价', art: 'sanitary', desc: '一线奢华卫浴展厅撤样孤品，铸铁浴缸、龙头与台下盆 3.2 折起。' }
+      ],
+      '木门': [
+        { id: 'b-tata', name: 'TATA木门', en: 'TATA DOORS', accent: '#C8232C', tagline: '45°斜口软磁吸静音门', pill: '5款特价', art: 'door', desc: '极简通顶隐形门与肤感烤漆静音门，支持现货洞口直配或工厂定制。' },
+        { id: 'b-mt', name: '梦天木作', en: 'MENG TIAN', accent: '#7A4F2B', tagline: '高定木门 · 门墙柜一体', pill: '3款展厅样', art: 'door', desc: '水漆高端实木复合门与护墙格栅同色体系，设计师大宅首选。' },
+        { id: 'b-spbs', name: '尚品本色', en: 'SHANGPIN', accent: '#2E2E2E', tagline: '意式极简建筑木门', pill: '4款现货', art: 'door', desc: '超薄极窄边框与一门到顶系列，展厅样门及工厂直供特价。' }
+      ],
+      '合金门': [
+        { id: 'b-py', name: '派雅门窗', en: 'PAIYA', accent: '#8E2424', tagline: '深舒适系统门窗', pill: '3款特价', art: 'window', desc: '厨卫极窄 16mm 钛镁合金推拉门与平开门，超白长虹玻璃现货。' },
+        { id: 'b-hp1', name: '皇派系统门窗', en: 'PHONPA', accent: '#1F3A5F', tagline: '高端隔音系统门窗', pill: '4款现货', art: 'window', desc: '阳台重型极窄三联动推拉门，进口五金执手，隔音密封出众。' },
+        { id: 'b-yh', name: '亿合门窗', en: 'YIHE', accent: '#2A6041', tagline: '全防护隔音合金门', pill: '3款现货', art: 'window', desc: '极简油砂玻璃卫生间单包套合金门，杭州本地测量与快速交付。' }
+      ],
+      '集成吊顶': [
+        { id: 'b-yb', name: '友邦吊顶', en: 'MSHOME', accent: '#C6362F', tagline: '集成吊顶缔造者', pill: '4款特价', art: 'light', desc: '蜂窝大板无框吊顶与线性隐藏风口浴霸，告别传统小铝扣板。' },
+        { id: 'b-aupu', name: '奥普', en: 'AUPU', accent: '#D85A26', tagline: '为爱设计 · 暖风浴霸', pill: '5款现货', art: 'light', desc: '极简线型大板浴霸与凉霸全新工程余货，适配现代极简卫浴。' },
+        { id: 'b-fsl', name: '法狮龙', en: 'FSILON', accent: '#233B5D', tagline: '客厅顶墙蜂窝大板', pill: '3款现货', art: 'light', desc: '大尺寸抗油污厨卫蜂窝板，极简隐缝安装，支持同城直配。' }
+      ],
+      '晾衣架': [
+        { id: 'b-htt', name: '好太太', en: 'HOTATA', accent: '#D95358', tagline: '隐形嵌入式智能晾衣机', pill: '4款现货', art: 'hardware', desc: '超薄 6cm 隐藏式内嵌晾衣机，收起与吊顶齐平，阳台颜值利器。' },
+        { id: 'b-mrbond', name: '邦先生', en: 'MR.BOND', accent: '#1F1F1F', tagline: '德系精工隐形晾晒', pill: '3款特价', art: 'hardware', desc: '全机身哑光极简隐形机，带全景广角柔光照明，全新原盒现货。' }
+      ],
+      '厨卫灯': [
+        { id: 'b-opple1', name: '欧普照明', en: 'OPPLE', accent: '#005BAC', tagline: '高显指防雾防眩厨卫灯', pill: '6款特价', art: 'light', desc: 'Ra97高显指蜂窝大板平板灯与防雾筒射灯，色温精准无频闪。' },
+        { id: 'b-nvc1', name: '雷士照明', en: 'NVC', accent: '#004A8F', tagline: '商业级深防眩筒射灯', pill: '5款现货', art: 'light', desc: '厨房防油烟线型灯与卫生间镜前防雾射灯，工程批发现货直发。' }
+      ],
+      '五金配件': [
+        { id: 'b-kl', name: '坚朗五金', en: 'KINLONG', accent: '#C62828', tagline: '建筑门窗与卫浴五金', pill: '6款现货', art: 'hardware', desc: '静音磁吸门锁、隐藏式三维合页与卫浴挂件，工程余货超低价。' },
+        { id: 'b-blum', name: '百隆', en: 'BLUM', accent: '#E35B24', tagline: '奥地利原装柜体五金', pill: '5款特价', art: 'hardware', desc: '原装阻尼铰链、隐藏托底轨与上翻支撑件，全屋定制高配首选。' },
+        { id: 'b-hettich', name: '海蒂诗', en: 'HETTICH', accent: '#1F1F1F', tagline: '德国百年家具五金', pill: '4款现货', art: 'hardware', desc: '德系极简抽屉滑轨与衣柜缓冲铰链，杭州仓正品现货直供。' }
+      ]
+    };
+
+    const CUSTOM_BRANDS = {
+      '整案定制': [
+        { id: 'c-oppolia', name: '欧铂丽', en: 'OPPOLIA', logoStyle: 'oppolia', tagline: '欧派集团', pill: '4套特价样柜', art: 'cabinet', desc: '欧派集团旗下年轻轻奢整案定制，涵盖衣柜、餐边柜、护墙与隐形门一体化。' },
+        { id: 'c-schmidt', name: '司米', en: 'SCHMIDT', logoStyle: 'schmidt', tagline: '高端整案定制', pill: '3套高定清样', art: 'cabinet', desc: '法式轻奢与意式高定整家定制，爱格板/进口烤漆工艺，杭州展厅直连。' },
+        { id: 'c-sxj', name: '森湘居全屋定制', en: 'SENG XIANGJU', logoStyle: 'senxiangju', tagline: 'ENF级原木全案定制', pill: '5款直供方案', art: 'cabinet', desc: '主打环保实木多层与肤感PET衣帽间、书房柜定制，交期稳、设计师配合度高。' },
+        { id: 'c-sogal', name: '索菲亚定制家居', en: 'SOGAL', accent: '#B83B35', tagline: '整家定制 · 康纯板', pill: '3套展厅特价', art: 'cabinet', desc: '康纯零醛板材衣柜与玄关系统，展厅样柜清仓与全案渠道价同步开放。' }
+      ],
+      '茶室空间': [
+        { id: 'c-sxj-tea', name: '森湘居 · 禅意茶室', en: 'ZEN TEA SPACE', accent: '#4BA347', tagline: '原木博古架 · 禅意整装', pill: '3套整装方案', art: 'teahouse', desc: '新中式/宋氏美学茶室全套木作定制，含茶桌、格栅背景与悬浮博古架。' },
+        { id: 'c-mgs', name: '莫干山整木茶空间', en: 'MOGANSHAN', accent: '#2D6A4F', tagline: '本土原木 · 茶室整木定制', pill: '4款现货茶柜', art: 'teahouse', desc: '德清源头大厂直供，黑胡桃与白蜡木茶空间系统，杭州周边极速上门复尺。' },
+        { id: 'c-qnz', name: '千年舟原木定制', en: 'TREEZO', accent: '#7D5839', tagline: '宋韵原木 · 东方雅居', pill: '3款特价', art: 'teahouse', desc: '杭州本土龙头板材品牌整木线，主打自然肌理木饰面与茶室收纳柜。' }
+      ],
+      '灯具': [
+        { id: 'c-nvc', name: '雷士照明', en: 'NVC', accent: '#004A8F', tagline: '全屋无主灯智能方案', pill: '6款特价现货', art: 'light', desc: '磁吸轨道灯、极窄深防眩射灯与智能调光驱动，展厅样灯与现货齐发。' },
+        { id: 'c-opple', name: '欧普照明', en: 'OPPLE', accent: '#005BAC', tagline: '全屋智能光环境设计', pill: '5款现货', art: 'light', desc: '极简客厅主灯、餐吊灯与全光谱护眼吸顶灯，设计师配灯一站搞定。' },
+        { id: 'c-cdn', name: '西顿照明', en: 'CDN', accent: '#1F1F1F', tagline: '星级酒店级建筑照明', pill: '4款展厅样', art: 'light', desc: '专业级洗墙灯与高显指博物馆射灯，高端住宅全案常用照明品牌。' }
+      ],
+      '防盗门': [
+        { id: 'c-wl', name: '王力安防', en: 'WANGLI', accent: '#B8332A', tagline: '智能铸铝装甲入户门', pill: '3樘特价样门', art: 'door', desc: '极简平板装甲门与自动反锁安全门，适配高端精装房入户换门需求。' },
+        { id: 'c-by', name: '步阳安全门', en: 'BUYANG', accent: '#C62828', tagline: '国民精工防盗安全门', pill: '4樘现货', art: 'door', desc: '浙江永康直供，哑光灰/黑胡桃木纹极简款，隔音加厚门扇。' },
+        { id: 'c-pp', name: '盼盼安全门', en: 'PANPAN', accent: '#1F3A5F', tagline: '经典安全 · 静音入户', pill: '3樘现货', art: 'door', desc: '防撬钢质与实木复合入户门，杭州本地包拆旧安装。' }
+      ],
+      '窗帘': [
+        { id: 'c-ryds', name: '如鱼得水窗帘', en: 'RUYIDESHUI', accent: '#8C6239', tagline: '西装工艺 · 高定成品帘', pill: '5款展厅样布', art: 'curtain', desc: '高端雪尼尔与进口亚麻遮光帘，高温记忆定型，自带垂直雕塑垂感。' },
+        { id: 'c-mlk', name: '摩力克布艺', en: 'MOLIK', accent: '#7A543E', tagline: '始于1982 · 整体软装布艺', pill: '4款特价', art: 'curtain', desc: '主打意式素色羊绒感面料与梦幻帘，支持杭州全城上门测量安装。' },
+        { id: 'c-milan', name: '米兰软装', en: 'MILAN SOFT', accent: '#33485E', tagline: '墙布窗帘一体化配案', pill: '4款现货', art: 'curtain', desc: '无缝提花墙布与同色系窗帘组合，快速统一客餐厅软装基调。' }
+      ],
+      '开关': [
+        { id: 'c-bull', name: '公牛', en: 'BULL', accent: '#1F6F50', tagline: '蝶翼超薄纯平大板开关', pill: '6款特价现货', art: 'hardware', desc: '超薄无框磨砂灰/奶油白联体开关与轨道插座，全新工程批发现货。' },
+        { id: 'c-schneider', name: '施耐德电气', en: 'Schneider', accent: '#3DCD58', tagline: '法式极简皓呈/珍铂系列', pill: '5款现货', art: 'hardware', desc: '设计师最爱的无边框纯平大面板，肤感哑光不留指纹，支持零火智能。' },
+        { id: 'c-siemens', name: '西门子家居电气', en: 'SIEMENS', accent: '#009999', tagline: '德系极简睿致纯平开关', pill: '4款特价', art: 'hardware', desc: '经典德系工业极简线条，阻燃PC材质，多联框无缝拼接。' }
+      ],
+      '地脚线': [
+        { id: 'c-al-skirt', name: '极简铝合金踢脚线馆', en: 'ALUMINUM LINE', accent: '#333333', tagline: '2cm~4cm 极窄隐形金属线', pill: '5款现货直发', art: 'floor', desc: '暗装内嵌与明装极窄 3cm 拉丝黑/香槟金铝合金踢脚线，自带发光灯槽款。' },
+        { id: 'c-wd-skirt', name: '实木护墙地脚线坊', en: 'WOOD TRIM', accent: '#7D5839', tagline: '黑胡桃 / 白橡实木踢脚线', pill: '4款现货', art: 'floor', desc: '与木门及木地板精准对色，纯实木烘干不变形，支持异形收口定制。' }
+      ],
+      '淋浴房': [
+        { id: 'c-deli', name: '德立淋浴房', en: 'DELI', accent: '#1F1F1F', tagline: '极窄全景无框钢化淋浴房', pill: '3套展厅样', art: 'sanitary', desc: '汽车级3C认证超白防爆玻璃，哑黑/枪灰极窄型材，闭店样套大幅让利。' },
+        { id: 'c-lens', name: '朗斯家居', en: 'LENS', accent: '#3B5978', tagline: '高端定制极简隔断', pill: '3套特价', art: 'sanitary', desc: '一字型与钻石型全景门，静音不锈钢滑轮，支持杭州非标定制复尺。' }
+      ],
+      '断桥窗': [
+        { id: 'c-hp2', name: '皇派门窗', en: 'PHONPA', accent: '#1F3A5F', tagline: '高端隔音断桥铝系统窗', pill: '4款特价样窗', art: 'window', desc: '115断桥多腔体隔热型材，三玻两腔中空充氩气，临街降噪 42dB。' },
+        { id: 'c-xhx', name: '新豪轩门窗', en: 'XINHAOXUAN', accent: '#C62828', tagline: '极窄全景落地封窗系统', pill: '3款直供', art: 'window', desc: '高颜值隐藏排水系统窗与内开内倒窗，江景大平层落地封窗利器。' }
+      ]
+    };
+
+    /* =========================================================================
+       4. 精选商品库（含家具画廊、首页特价、以及每个品牌馆的专属商品）
+       ========================================================================= */
+    const FEATURED_PRODUCTS = [
+      // 家具画廊 + 首页精选
+      {
+        id: 'F-101', kind: 'furniture', space: '客厅', brandId: 'mall-sofa', brandName: '西湖展厅闭店清样',
+        title: '意式极简云朵模块沙发 3.2m', svg: 'sofa', isSpecial: true,
+        badge: '特价 · 仅1套', price: 5800, origPrice: 18800, unit: '套',
+        dimensions: '3200×1050×760mm', material: '意大利头层磨砂牛皮 + 鹅绒',
+        stock: '杭州西湖展厅现货 1套', elevator: '双模块可拆装，普通电梯直入', canDisassemble: true,
+        spotNote: '展厅陈列4个月实物，右扶手边缘轻微自然包浆，无破损，明天可约看样送装',
+        inspect: [
+          { label: '皮面实拍', text: '意大利头层焦糖磨砂牛皮，原相机自然光下绒感细腻，坐垫回弹饱满。' },
+          { label: '收口工艺', text: '双针明线工整无跳线，内框实木结构稳固无异响。' },
+          { label: '成色说明', text: '闭店展厅实摆 4 个月，整体成色 96 新，杭州同城次日可配车入户。' }
+        ]
+      },
+      {
+        id: 'F-102', kind: 'furniture', space: '餐厅', brandId: 'mall-table', brandName: '滨江第六空间撤样',
+        title: '天然罗马洞石雕塑双柱餐桌 2.0m', svg: 'table', isSpecial: true,
+        badge: '特价 · 仅1张', price: 3600, origPrice: 11200, unit: '张',
+        dimensions: '2000×950×750mm', material: '意大利天然米白洞石 · 哑光封孔',
+        stock: '滨江展厅现货 1张', elevator: '桌面与双柱分体拆装，货梯无忧', canDisassemble: true,
+        spotNote: '天然米白洞石浅封孔工艺，已做防渗抗污处理，可约现场核验石材肌理',
+        inspect: [
+          { label: '石材肌理', text: '天然洞石温润哑光毛孔保留自然，表面做过纳米封孔不渗油污。' },
+          { label: '承重结构', text: '双柱内嵌加厚钢板连接件，台面稳固无晃动。' },
+          { label: '成色说明', text: '石柱底部内侧有 1 处约 5mm 轻微磕痕，正常摆放角度完全隐蔽。' }
+        ]
+      },
+      {
+        id: 'F-103', kind: 'furniture', space: '客厅', brandId: 'mall-sofa2', brandName: '富阳源头厂现货',
+        title: '意式奶杏羊绒弧形转角沙发 3.4m', svg: 'sofa_cream', isSpecial: false,
+        badge: '展厅现货', price: 6400, origPrice: 16800, unit: '套',
+        dimensions: '3400×1100×740mm', material: '进口奶杏羊绒布 + 高回弹海绵',
+        stock: '富阳展厅现货 2套（可改尺寸）', elevator: '三段分体可拆装入梯', canDisassemble: true,
+        spotNote: '全新未拆封展厅备货，支持现场看面料色卡，杭州48小时专车送装',
+        inspect: [
+          { label: '面料触感', text: '高克重防猫抓奶杏羊绒布，透气不闷热，污渍湿布轻擦即净。' },
+          { label: '全新状态', text: '原厂木架护角包装，无瑕疵，可配同色抱枕3个。' }
+        ]
+      },
+      {
+        id: 'F-104', kind: 'furniture', space: '卧室', brandId: 'mall-bed', brandName: '萧山实木定制馆',
+        title: '北美FAS级黑胡桃木悬浮双人床', svg: 'bed', isSpecial: true,
+        badge: '特价 · 现货3张', price: 3280, origPrice: 8900, unit: '张',
+        dimensions: '2160×1920×960mm（适配1.8×2.0m）', material: '北美FAS黑胡桃全实木 · 木蜡油',
+        stock: '萧山仓全新现货 3张', elevator: '全平板拆装，老小区电梯轻松进', canDisassemble: true,
+        spotNote: '全实木大板直拼无贴皮，配加厚静音排骨架，不含床垫',
+        inspect: [
+          { label: '实木工艺', text: '北美FAS级黑胡桃直拼大板，德国欧诗木环保木蜡油涂装零异味。' },
+          { label: '悬浮结构', text: '内收加厚承重床脚，视觉真悬浮且扫地机器人自由穿行。' }
+        ]
+      },
+      {
+        id: 'F-105', kind: 'furniture', space: '书房', brandId: 'mall-chair', brandName: '滨江展厅孤品',
+        title: '包豪斯中古马鞍皮休闲单椅', svg: 'chair', isSpecial: true,
+        badge: '特价 · 仅2把', price: 1380, origPrice: 4800, unit: '把',
+        dimensions: '780×820×760mm', material: '黑胡桃热压弯木 + 植鞣马鞍皮',
+        stock: '滨江展厅现货 2把', elevator: '轻量整装，普通轿车可拉', canDisassemble: true,
+        spotNote: '展厅静态展示样椅，焦糖马鞍皮质感极佳，书房/客厅点睛单品',
+        inspect: [
+          { label: '弯木弧度', text: '一体热压黑胡桃木背壳，边角手工打磨圆润。' },
+          { label: '成色说明', text: '金属脚底部轻微落地细痕，皮面完好如新。' }
+        ]
+      },
+      {
+        id: 'F-106', kind: 'furniture', space: '餐厅', brandId: 'mall-sideboard', brandName: '萧山木作馆',
+        title: '黑胡桃长虹玻璃中古餐边柜 1.6m', svg: 'sideboard', isSpecial: false,
+        badge: '展厅现货', price: 2450, origPrice: 6800, unit: '件',
+        dimensions: '1600×420×820mm', material: '北美黑胡桃 + 5mm超白长虹玻璃',
+        stock: '杭州仓全新现货 4件', elevator: '柜脚可拆，常规电梯直入', canDisassemble: true,
+        spotNote: '内置海蒂诗缓冲铰链与实心黄铜拉手，现货次日送装',
+        inspect: [
+          { label: '超白玻璃', text: '5mm 钢化超白长虹玻璃透亮不泛绿，隔板高度可调。' },
+          { label: '全新状态', text: '原厂防震木架直发，杭州同城次日安排送货入户。' }
+        ]
+      },
+      {
+        id: 'F-107', kind: 'furniture', space: '软装', brandId: 'mall-rug', brandName: '西湖软装撤样',
+        title: '新西兰手工枪刺羊毛肌理地毯', svg: 'rug', isSpecial: true,
+        badge: '特价 · 仅1张', price: 1580, origPrice: 5600, unit: '张',
+        dimensions: '2000×3000mm（毛高14mm）', material: '100%新西兰原色羊毛 + 纯棉底背',
+        stock: '西湖展厅现货 1张', elevator: '卷装便携，同城闪送2小时达', canDisassemble: true,
+        spotNote: '样板间拍摄后已完成专业干洗与无尘封装，拿到即可铺设',
+        inspect: [
+          { label: '羊毛密度', text: '手工高低圈绒立体肌理，赤脚踩感厚实软糯。' },
+          { label: '洁净说明', text: '专业干洗封装，无掉毛异味。' }
+        ]
+      },
+
+      // 首页与热门品牌直连的代表性主材 / 全屋定制单品
+      {
+        id: 'M-201', kind: 'material', category: '瓷砖', brandId: 'b-eagle', brandName: '鹰牌陶瓷',
+        title: '鹰牌 750×1500 微水泥柔光连纹大板', svg: 'tile', isSpecial: true,
+        badge: '特价 · 同批48㎡', price: 58, origPrice: 192, unit: '㎡',
+        dimensions: '750×1500×9mm', material: '佛山全瓷通体胚 · 15°柔光釉',
+        stock: '杭州仓同缸号现货 48㎡', elevator: '木架打托，货梯可直入', canDisassemble: true,
+        spotNote: '佛山原厂优等品工程尾批，同批次无色差，适合客餐厅通铺',
+        inspect: [
+          { label: '釉面反光', text: '15° 极细柔光质感，斜角打光无水波纹，耐污防滑易打理。' },
+          { label: '同批保障', text: '整托原箱未拆封，同一缸号出窑，杜绝色差隐患。' }
+        ]
+      },
+      {
+        id: 'M-202', kind: 'material', category: '卫浴', brandId: 'b-arrow', brandName: '箭牌卫浴',
+        title: '箭牌 无水压静音智能一体马桶', svg: 'sanitary', isSpecial: true,
+        badge: '特价 · 仅2台', price: 1780, origPrice: 5800, unit: '台',
+        dimensions: '680×410×460mm（305坑距）', material: '高温微晶自洁釉 · 泡沫盾',
+        stock: '西湖展厅干摆现货 2台', elevator: '单人推车轻松入梯', canDisassemble: true,
+        spotNote: '展厅仅通电演示翻盖，从未通水使用，原装遥控与法兰配件齐全',
+        inspect: [
+          { label: '未通水样机', text: '全新干摆展厅样机，釉面洁白无水渍，现场可通电测全部功能。' },
+          { label: '交付说明', text: '无原厂外纸箱，杭州同城提供防震保护次日送达。' }
+        ]
+      },
+      {
+        id: 'C-301', kind: 'custom', category: '整案定制', brandId: 'c-oppolia', brandName: '欧铂丽',
+        title: '欧铂丽 极简肤感PET整墙衣帽间（展厅样柜）', svg: 'cabinet', isSpecial: true,
+        badge: '特价 · 展厅清样', price: 9800, origPrice: 28600, unit: '整套',
+        dimensions: '总宽 3600×高 2450×深 600mm', material: 'ENF级板材 + 进口肤感PET + 铝框玻璃门',
+        stock: '西湖红星展厅现货 1套（可拆改尺寸）', elevator: '模块拆板运输，可入电梯', canDisassemble: true,
+        spotNote: '含内置感应灯带、百隆缓冲铰链与首饰抽屉，支持按新工地微调收口',
+        inspect: [
+          { label: '板材与封边', text: 'PUR 激光级无痕封边，哑光肤感奶白面板抗指纹。' },
+          { label: '拆改支持', text: '杭州本地专业安装师傅免费上门复尺并安排拆移安装。' }
+        ]
+      },
+      {
+        id: 'C-302', kind: 'custom', category: '整案定制', brandId: 'c-schmidt', brandName: '司米',
+        title: '司米 法式轻奢烤漆岛台餐边柜组合', svg: 'cabinet', isSpecial: true,
+        badge: '特价 · 仅1套', price: 11200, origPrice: 32800, unit: '整套',
+        dimensions: '总宽 3200×高 2400mm（含1.6m岩板岛台）', material: '进口爱格板 + 哑光烤漆 + 9mm岩板',
+        stock: '滨江展厅清样 1套', elevator: '分体拆装运输', canDisassemble: true,
+        spotNote: '闭店撤场实物样套，成色如新，自带高定嵌入式轨道插座与灯带',
+        inspect: [
+          { label: '五金配置', text: '全套进口阻尼五金，玻璃高柜配暖白 3000K 隐藏层板灯。' },
+          { label: '成色说明', text: '展厅轻度展示，门板无划痕，含现场专业拆装服务。' }
+        ]
+      }
+    ];
+
+    // 动态为任意一个品牌生成 2-4 款高度真实的专属品牌商品（确保点击所有 50+ 品牌卡片都有丰满且逼真的商品列表）
+    /* =========================================================================
+       家具一二级分类 + 工厂数据
+       ========================================================================= */
+    const FURN_TAXONOMY = {
+      '沙发': ['单人沙发', '双人/三人直排', '转角/贵妃位', '模块/异形沙发', '功能沙发'],
+      '床与床垫': ['实木床', '软包床', '悬浮床', '儿童床', '床垫'],
+      '餐桌餐椅': ['岩板/奢石餐桌', '实木餐桌', '圆桌/伸缩桌', '餐椅', '吧椅'],
+      '茶几电视柜': ['客厅茶几', '边几/角几', '落地电视柜', '悬浮电视柜'],
+      '柜类收纳': ['餐边柜', '玄关柜/鞋柜', '斗柜/边柜', '书柜/展示柜'],
+      '单椅休闲椅': ['设计师单椅', '躺椅/摇椅', '换鞋凳/脚踏'],
+      '书房家具': ['实木书桌', '老板桌/工作台', '办公椅', '书架'],
+      '软装摆件': ['手工地毯', '装饰画', '落地灯/台灯', '花器摆件']
+    };
+    const FURN_HOT = [['沙发', '单人沙发'], ['沙发', '双人/三人直排'], ['餐桌餐椅', '岩板/奢石餐桌'], ['床与床垫', '悬浮床'], ['柜类收纳', '餐边柜']];
+    const FURN_SUPPLY = ['限时特价', '展厅现货', '工厂可定制'];
+    const FURN_STYLES = ['意式极简', '中古风', '侘寂奶油', '北欧原木', '现代轻奢'];
+    const FURN_PRICES = { '2000以下': [0, 2000], '2000-5000': [2000, 5000], '5000-10000': [5000, 10000], '10000以上': [10000, 1e9] };
+    const FURN_DELIVERY = ['可拆装入电梯', '支持改尺寸'];
+
+    const FURN_META = {
+      'F-101': { l1: '沙发', l2: '模块/异形沙发', style: '意式极简' },
+      'F-102': { l1: '餐桌餐椅', l2: '岩板/奢石餐桌', style: '意式极简' },
+      'F-103': { l1: '沙发', l2: '转角/贵妃位', style: '侘寂奶油', canCustom: true },
+      'F-104': { l1: '床与床垫', l2: '悬浮床', style: '北欧原木', canCustom: true },
+      'F-105': { l1: '单椅休闲椅', l2: '设计师单椅', style: '中古风' },
+      'F-106': { l1: '柜类收纳', l2: '餐边柜', style: '中古风' },
+      'F-107': { l1: '软装摆件', l2: '手工地毯', style: '侘寂奶油' }
+    };
+    FEATURED_PRODUCTS.forEach(p => { if (FURN_META[p.id]) Object.assign(p, FURN_META[p.id]); });
+
+    function mkFurn(o) {
+      return Object.assign({
+        kind: 'furniture', space: '客厅', isSpecial: false, unit: '件', canDisassemble: true,
+        elevator: '可拆装，普通电梯直入', badge: '展厅现货',
+        inspect: [
+          { label: '工艺细节', text: '原相机自然光实拍，结构与收口工整，可预约现场核验。' },
+          { label: '成色说明', text: o.condition || '现货实物，成色良好，杭州同城可安排送装。' }
+        ]
+      }, o);
+    }
+    FEATURED_PRODUCTS.push(
+      mkFurn({ id: 'F-108', l1: '沙发', l2: '单人沙发', style: '意式极简', brandId: 'mall-single', brandName: '西湖展厅闭店清样',
+        title: '意式奶油云朵单人沙发 1.1m', svg: 'chair', price: 1680, origPrice: 5200, unit: '张', badge: '已售',
+        dimensions: '1100×960×720mm', material: '奶油科技绒 + 实木框架', stock: '已售罄', soldOut: true,
+        spotNote: '展厅孤品已被预定，可找合作工厂做同款（约15天交期）。' }),
+      mkFurn({ id: 'F-109', l1: '沙发', l2: '双人/三人直排', style: '侘寂奶油', brandId: 'mall-sofa3', brandName: '杭州仓现货',
+        title: '侘寂风亚麻布艺三人直排沙发 2.6m', svg: 'sofa_cream', isSpecial: true, price: 3980, origPrice: 9800, unit: '套', badge: '特价 · 现货2套',
+        dimensions: '2600×980×750mm', material: '亚麻混纺布 + 高回弹海绵', stock: '杭州仓现货 2套', canCustom: true,
+        spotNote: '展厅陈列 2 个月，面料可拆洗，杭州次日送装。' }),
+      mkFurn({ id: 'F-110', l1: '茶几电视柜', l2: '客厅茶几', style: '意式极简', brandId: 'mall-tea', brandName: '滨江第六空间撤样',
+        title: '岩板圆形双层茶几 Ø900', svg: 'table', isSpecial: true, price: 1280, origPrice: 3600, unit: '张', badge: '特价 · 现货3张',
+        dimensions: 'Ø900×420mm', material: '意大利岩板 + 碳钢烤漆', stock: '滨江展厅现货 3张' }),
+      mkFurn({ id: 'F-111', l1: '书房家具', l2: '实木书桌', style: '北欧原木', brandId: 'mall-desk', brandName: '萧山实木定制馆',
+        title: '北美白橡实木书桌 1.6m', svg: 'table', price: 2680, origPrice: 5400, unit: '张', space: '书房', canCustom: true,
+        dimensions: '1600×750×750mm', material: '北美白橡实木 · 木蜡油', stock: '萧山仓全新现货 2张（可改尺寸）' }),
+      mkFurn({ id: 'F-112', l1: '沙发', l2: '单人沙发', style: '中古风', brandId: 'mall-single2', brandName: '滨江展厅孤品',
+        title: '设计师弧形单人沙发椅', svg: 'chair', isSpecial: true, price: 1980, origPrice: 4600, unit: '张', badge: '特价 · 仅2张',
+        dimensions: '820×790×740mm', material: '羊羔绒 + 黑胡桃脚', stock: '滨江展厅现货 2张' })
+    );
+
+    const FACTORY_CRAFTS = ['全部', '软体沙发厂', '实木家具厂', '全屋木作厂', '岩板/奢石厂', '灯饰/软装厂'];
+    const FACTORY_TAGS = ['1件起订', '支持来图定制', '免费寄色板', '支持带客看厂'];
+    const FACTORIES = [
+      { id: 'fa-fy', name: '富阳东洲软体沙发厂', craft: '软体沙发厂', loc: '杭州·富阳东洲', lead: '15-20天交付', moq: '1件起订', warranty: '框架5年 · 海绵3年',
+        tags: ['1件起订', '支持来图定制', '免费寄色板', '支持带客看厂'], skills: ['头层牛皮', '羊绒布艺', '可改尺寸'],
+        desc: '专注意式/奶油风软体沙发 12 年，自有裁床与打版团队，头层皮与进口布料常年备货。',
+        works: [
+          { title: '意式模块云朵沙发（可改尺寸）', svg: 'sofa', price: 5200, dims: '2600-3600×1050×760mm', material: '头层磨砂牛皮 + 鹅绒' },
+          { title: '奶杏羊绒弧形转角沙发', svg: 'sofa_cream', price: 4600, dims: '3400×1100×740mm', material: '羊绒布 + 高回弹海绵' },
+          { title: '弧形单人沙发椅', svg: 'chair', price: 1480, dims: '820×790×740mm', material: '羊羔绒 + 实木脚' }] },
+      { id: 'fa-xs', name: '萧山木作实木家具厂', craft: '实木家具厂', loc: '杭州·萧山', lead: '20-25天交付', moq: '1件起订', warranty: '结构5年',
+        tags: ['1件起订', '支持来图定制', '支持带客看厂'], skills: ['北美黑胡桃', '白橡', '木蜡油涂装'],
+        desc: '实木大板直拼工艺，德国木蜡油涂装，擅长床、桌、柜类，可按图纸改尺寸。',
+        works: [
+          { title: '黑胡桃悬浮双人床', svg: 'bed', price: 2980, dims: '2160×1920×960mm', material: '北美FAS黑胡桃' },
+          { title: '白橡实木书桌 1.6m', svg: 'table', price: 2380, dims: '1600×750×750mm', material: '北美白橡' },
+          { title: '黑胡桃玻璃餐边柜', svg: 'sideboard', price: 2150, dims: '1600×420×820mm', material: '黑胡桃 + 超白玻璃' }] },
+      { id: 'fa-dq', name: '德清整木全屋木作厂', craft: '全屋木作厂', loc: '湖州·德清', lead: '25-35天交付', moq: '按平方起订', warranty: '五金5年 · 板材终身',
+        tags: ['支持来图定制', '免费寄色板', '支持带客看厂'], skills: ['实木护墙', '衣帽间', '茶室博古架'],
+        desc: '整木与全屋木作定制，支持护墙板、衣帽间、茶室等整案，可免费上门复尺。',
+        works: [
+          { title: '极简肤感整墙衣帽间', svg: 'cabinet', price: 1680, dims: '按延米报价', material: 'E0级板材 + 肤感门板', unit: '延米' },
+          { title: '宋韵原木博古架', svg: 'sideboard', price: 3200, dims: '2400×380×2200mm', material: '白橡实木' },
+          { title: '岛台餐边柜组合', svg: 'cabinet', price: 4800, dims: '2800×900×900mm', material: '烤漆 + 岩板台面', unit: '套' }] },
+      { id: 'fa-hn', name: '海宁岩板奢石厂', craft: '岩板/奢石厂', loc: '嘉兴·海宁', lead: '10-15天交付', moq: '1件起订', warranty: '台面3年',
+        tags: ['1件起订', '免费寄色板', '支持带客看厂'], skills: ['岩板切割', '洞石封孔', '异形加工'],
+        desc: '岩板与天然石材餐桌、茶几、台面加工，可免费寄样板确认纹理。',
+        works: [
+          { title: '岩板双柱餐桌 2.0m', svg: 'table', price: 3200, dims: '2000×950×750mm', material: '意大利岩板' },
+          { title: '岩板圆形双层茶几', svg: 'table', price: 1180, dims: 'Ø900×420mm', material: '岩板 + 碳钢' },
+          { title: '洞石悬浮电视柜', svg: 'sideboard', price: 2680, dims: '2200×400×350mm', material: '米白洞石' }] },
+      { id: 'fa-aj', name: '安吉灯饰软装厂', craft: '灯饰/软装厂', loc: '湖州·安吉', lead: '7-12天交付', moq: '1件起订', warranty: '电器1年',
+        tags: ['1件起订', '支持来图定制', '免费寄色板'], skills: ['手工地毯', '艺术灯具', '竹编'],
+        desc: '手工地毯、落地灯、花器等软装小件，适合配案补位，小批量可定制。',
+        works: [
+          { title: '手工枪刺羊毛地毯 2.4×3m', svg: 'rug', price: 2480, dims: '2400×3000mm', material: '新西兰羊毛' },
+          { title: '手工地毯 2×3m（可改色）', svg: 'rug', price: 1680, dims: '2000×3000mm', material: '羊毛混纺' },
+          { title: '设计师单椅（可换皮）', svg: 'chair', price: 1280, dims: '780×820×760mm', material: '胡桃木 + 植鞣皮' }] }
+    ];
+    const FACTORY_PRODUCTS = [];
+    FACTORIES.forEach((fa, fi) => fa.works.forEach((w, wi) => {
+      w.id = 'FA-' + (401 + fi * 3 + wi);
+      FACTORY_PRODUCTS.push({
+        id: w.id, kind: 'factory', factoryId: fa.id, space: '', brandId: fa.id, brandName: fa.name,
+        title: w.title, svg: w.svg, isSpecial: false, badge: '工厂可定制', price: w.price, origPrice: null, unit: w.unit || '件',
+        dimensions: w.dims, material: w.material, stock: '工厂接单 · ' + fa.lead, elevator: '分体包装，可拆装入梯', canDisassemble: true,
+        spotNote: '出厂价直供，支持改尺寸 / 换面料，下单前可免费寄色板确认。',
+        inspect: [
+          { label: '工艺说明', text: fa.skills.join('、') + '，车间可预约现场查看工艺。' },
+          { label: '定制说明', text: fa.moq + '，' + fa.lead + '，可按业主尺寸与面料调整。' }
+        ]
+      });
+    }));
+
+    const BRAND_PRODUCT_CACHE = {};
+
+    function getAllBrandsFlat() {
+      const all = [];
+      Object.keys(MATERIAL_BRANDS).forEach(cat => {
+        MATERIAL_BRANDS[cat].forEach(b => all.push({ ...b, tab: 'materials', category: cat }));
+      });
+      Object.keys(CUSTOM_BRANDS).forEach(cat => {
+        CUSTOM_BRANDS[cat].forEach(b => all.push({ ...b, tab: 'custom', category: cat }));
+      });
+      return all;
+    }
+
+    function getProductsForBrand(brandId) {
+      if (BRAND_PRODUCT_CACHE[brandId]) return BRAND_PRODUCT_CACHE[brandId];
+
+      const brand = getAllBrandsFlat().find(b => b.id === brandId);
+      if (!brand) return [];
+
+      // 先取出预置的精选商品
+      const existing = FEATURED_PRODUCTS.filter(p => p.brandId === brandId);
+
+      // 根据分类构造逼真的专属特价样货 & 工程现货
+      const catTemplates = {
+        '瓷砖': [
+          { suffix: '750×1500 柔光微水泥通体大板', price: 56, orig: 188, unit: '㎡', dim: '750×1500×9mm', mat: '全瓷通体 · 15°柔光', stock: '杭州仓同批现货 52㎡', special: true, badge: '特价 · 同批现货' },
+          { suffix: '900×1800 连纹奢石亮面大理石瓷砖', price: 89, orig: 268, unit: '㎡', dim: '900×1800×10mm', mat: '高清喷墨 · 密缝连纹', stock: '展厅尾批现货 36㎡', special: true, badge: '特价 · 工程余货' },
+          { suffix: '200×1200 原木肌理人字拼木纹砖', price: 42, orig: 118, unit: '㎡', dim: '200×1200×9mm', mat: '模具凹凸原木釉面', stock: '杭州仓常备现货 85㎡', special: false, badge: '展厅现货' }
+        ],
+        '木地板': [
+          { suffix: '欧洲白橡三层实木人字拼地板', price: 128, orig: 368, unit: '㎡', dim: '600×120×15mm', mat: '3mm白橡表板 · ENF级', stock: '杭州仓现货 58㎡', special: true, badge: '特价 · 剩58㎡' },
+          { suffix: '北美黑胡桃多层实木地暖锁扣地板', price: 145, orig: 398, unit: '㎡', dim: '1210×165×15mm', mat: '黑胡桃实木表层 · 地暖专供', stock: '展厅工程余货 42㎡', special: true, badge: '特价 · 地暖款' }
+        ],
+        '橱柜': [
+          { suffix: '极简哑光烤漆一字型展厅样柜 3.6m', price: 6800, orig: 19800, unit: '套', dim: '3600×600×2350mm', mat: '高定烤漆门板 + 岩板台面', stock: '西湖展厅撤样 1套', special: true, badge: '特价 · 仅1套' },
+          { suffix: '肤感PET双色L型高定样柜（含拉篮）', price: 8200, orig: 23600, unit: '套', dim: '2800×1800mm', mat: '进口PET板材 + 阻尼五金', stock: '滨江展厅现货 1套', special: true, badge: '特价 · 含五金' }
+        ],
+        '卫浴': [
+          { suffix: '无水压泡沫盾智能一体马桶（未通水样）', price: 1680, orig: 5400, unit: '台', dim: '680×405×460mm · 305坑距', mat: '微晶自洁釉 · 脚感翻盖', stock: '展厅干摆现货 2台', special: true, badge: '特价 · 未通水' },
+          { suffix: '1.0m 岩板一体盆极简悬浮浴室柜', price: 1480, orig: 4600, unit: '套', dim: '1000×500×520mm', mat: '多层实木 + 哑光雪山白岩板', stock: '展厅清样 1套（含智能镜柜）', special: true, badge: '特价 · 含镜柜' },
+          { suffix: '枪灰恒温四控钢琴键淋浴花洒套装', price: 580, orig: 1680, unit: '套', dim: '主体 360mm 置物平台', mat: '精铜主体 · PVD枪灰电镀', stock: '杭州仓全新现货 8套', special: false, badge: '展厅现货' }
+        ],
+        '木门': [
+          { suffix: '45°斜口静音哑光烤漆极简门', price: 680, orig: 1980, unit: '樘', dim: '适配洞口 900×2100×140mm', mat: '桥洞力学芯 · 肤感哑光白', stock: '展厅现货 4樘（含套）', special: true, badge: '特价 · 含门套' },
+          { suffix: '一门到顶无框隐形木门（支持复尺）', price: 1180, orig: 2980, unit: '樘', dim: '2400×900mm 内可定制', mat: '实木多层 + 隐藏合页', stock: '杭州厂直供 15天交期', special: false, badge: '支持定制' }
+        ],
+        '合金门': [
+          { suffix: '16mm极窄黑框超白长虹玻璃厨卫平开门', price: 760, orig: 1880, unit: '樘', dim: '2100×800mm（单包套）', mat: '2.0mm钛镁合金 + 钢化超白玻璃', stock: '杭州仓展厅特价 3樘', special: true, badge: '特价 · 极窄边' },
+          { suffix: '阳台重型极窄三联动钛镁合金推拉门', price: 520, orig: 1280, unit: '㎡', dim: '按现场洞口定制', mat: '原生硅镁铝 + 静音阻尼轨', stock: '杭州本地包测包安装', special: false, badge: '源头直供' }
+        ],
+        '集成吊顶': [
+          { suffix: '1200×2400 无缝铝蜂窝极简大板套餐', price: 118, orig: 298, unit: '㎡', dim: '7mm加厚抗油污蜂窝芯', mat: '滚涂抗油污哑光纯白', stock: '杭州仓现货 120㎡', special: true, badge: '特价 · 大板' },
+          { suffix: '线型隐形大板风暖浴霸（3000W双核）', price: 590, orig: 1580, unit: '台', dim: '600×140mm 极窄风口', mat: '全金属机身 + 无极调光', stock: '全新原盒现货 6台', special: true, badge: '特价 · 隐形款' }
+        ],
+        '晾衣架': [
+          { suffix: '6cm超薄全嵌入式隐形智能晾衣机', price: 780, orig: 2199, unit: '台', dim: '主机 1300×310×60mm', mat: '航空铝材 + 广角柔光照明', stock: '全新工程余货 5台', special: true, badge: '特价 · 隐形嵌入' },
+          { suffix: '极简哑光白双杆电动智能晾衣机', price: 580, orig: 1499, unit: '台', dim: '伸缩杆 1.3~2.2m', mat: '静音直流电机 · 承重35kg', stock: '杭州仓现货 10台', special: false, badge: '现货直发' }
+        ],
+        '厨卫灯': [
+          { suffix: 'Ra97高显指蜂窝大板无边平板灯', price: 118, orig: 320, unit: '盏', dim: '300×600mm · 4000K', mat: '防雾防油烟 · 无频闪驱动', stock: '杭州仓现货 24盏', special: true, badge: '特价 · 高显指' },
+          { suffix: '深杯防眩厨卫防雾嵌入式射灯 7W', price: 36, orig: 98, unit: '盏', dim: '开孔 75mm · 3000K/4000K', mat: '压铸铝散热 + IP44防雾', stock: '现货充足 60盏', special: false, badge: '工程现货' }
+        ],
+        '五金配件': [
+          { suffix: '极简静音磁吸室内门锁套装（拉丝黑）', price: 88, orig: 248, unit: '套', dim: '适配 38~55mm 门厚', mat: '锌合金电镀 + 静音磁吸舌', stock: '杭州仓现货 35套', special: true, badge: '特价 · 工程余货' },
+          { suffix: '原装进口快装阻尼缓冲铰链（10只装）', price: 135, orig: 320, unit: '盒', dim: '110°大角度直弯/中弯', mat: '加厚冷轧钢 · 8万次开合', stock: '全新原箱现货 20盒', special: true, badge: '特价 · 现货' }
+        ],
+        '整案定制': [
+          { suffix: '极简肤感PET通顶衣柜样柜 3.2m', price: 8600, orig: 24800, unit: '整套', dim: '3200×2450×600mm', mat: 'ENF级板材 + 极窄铝框玻璃门', stock: '杭州展厅清样 1套', special: true, badge: '特价 · 展厅清样' },
+          { suffix: '现代意式全屋柜体投影渠道定制包', price: 699, orig: 1580, unit: '㎡', dim: '按户型全屋量尺定制', mat: 'ENF级多层实木/欧松板可选', stock: '设计师专享价 · 20天交付', special: false, badge: '全案直供' }
+        ],
+        '茶室空间': [
+          { suffix: '宋韵原木悬浮博古架 + 茶桌整装套', price: 7800, orig: 21800, unit: '整套', dim: '博古架 2.8m + 茶桌 2.0m', mat: '北美黑胡桃/白蜡木 + 暖光灯槽', stock: '展厅样套 1套 · 支持定制', special: true, badge: '特价 · 样套' },
+          { suffix: '禅意实木格栅护墙板（含隐藏门）', price: 320, orig: 780, unit: '㎡', dim: '高度 2.8m 内无缝通顶', mat: '纯实木贴皮 · 木蜡油涂装', stock: '杭州本地15天交付', special: false, badge: '整木定制' }
+        ],
+        '灯具': [
+          { suffix: '全屋无主灯超薄明装/暗装磁吸轨道套装', price: 1280, orig: 3680, unit: '套', dim: '轨道6米 + 格栅/泛光/折叠灯8只', mat: 'Ra97全光谱 · 米家/涂鸦智控', stock: '展厅特价套装 4套', special: true, badge: '特价 · 整屋套' },
+          { suffix: '意式极简天然云石一字餐吊灯 1.4m', price: 760, orig: 2480, unit: '盏', dim: 'L1400×W85mm · 3000K', mat: '西班牙雪花石 + 拉丝黄铜', stock: '展厅挂样现货 1盏', special: true, badge: '特价 · 仅1盏' }
+        ],
+        '防盗门': [
+          { suffix: '极简纯平哑光灰智能装甲入户门', price: 2980, orig: 7600, unit: '樘', dim: '960×2050mm 标准洞口', mat: '加厚镀锌钢板 + 航空铝箔填充', stock: '展厅特价样门 1樘', special: true, badge: '特价 · 展厅样' },
+          { suffix: '意式精雕铸铝别墅/大平层防盗门', price: 4680, orig: 10800, unit: '樘', dim: '支持子母门非标定制', mat: '8mm实心精雕铸铝板', stock: '杭州本地包拆旧安装', special: false, badge: '支持定制' }
+        ],
+        '窗帘': [
+          { suffix: '高克重进口雪尼尔奶油素色成品帘（整屋3窗）', price: 1580, orig: 4200, unit: '整屋', dim: '12米内布料 + 高透幻影纱', mat: '95%高遮光 · 高温记忆定型', stock: '杭州免费上门量尺安装', special: true, badge: '特价 · 整屋包' },
+          { suffix: '极简透光不透人竖百叶梦幻帘', price: 118, orig: 298, unit: '㎡', dim: '按客厅落地窗实测定制', mat: '三防抗静电丝柔纱帘', stock: '7天快速交付安装', special: false, badge: '高定成品' }
+        ],
+        '开关': [
+          { suffix: '超薄无框纯平磨砂灰全屋开关插座套餐（50只）', price: 680, orig: 1680, unit: '整套', dim: '86型联体纯平大面板', mat: '拜耳阻燃PC + 锡磷青铜芯', stock: '全新工程现货 15套', special: true, badge: '特价 · 全屋包' },
+          { suffix: '厨房嵌入式80cm电力轨道插座（含4适配器）', price: 248, orig: 620, unit: '套', dim: '800×82mm 哑光深灰', mat: '8000W大功率 · 安全保护门', stock: '杭州仓全新现货 12套', special: true, badge: '特价 · 现货' }
+        ],
+        '地脚线': [
+          { suffix: '3cm 极窄拉丝黑铝合金踢脚线（明/暗装可选）', price: 14, orig: 38, unit: '米', dim: '高30mm×厚8mm（2.5m/根）', mat: '航空级6063铝合金阳极氧化', stock: '杭州仓现货 800米', special: true, badge: '特价 · 极窄' },
+          { suffix: '4cm 隐藏线性LED发光踢脚线槽', price: 26, orig: 68, unit: '米', dim: '高40mm 内置柔光PC罩', mat: '厚壁铝合金（不含灯带）', stock: '现货当日发', special: false, badge: '现货直发' }
+        ],
+        '淋浴房': [
+          { suffix: '极窄哑黑全景一字型缓冲移门淋浴房', price: 1880, orig: 4980, unit: '套', dim: '宽 1.4~1.6m × 高 2.1m', mat: '8mm 3C认证超白防爆玻璃', stock: '展厅清样 1套（包安装）', special: true, badge: '特价 · 仅1套' },
+          { suffix: '极简全景天地轴平开无框玻璃隔断', price: 780, orig: 1680, unit: '㎡', dim: '按卫生间现场定制', mat: '10mm钢化超白玻 + 纳米易洁', stock: '杭州免费量尺安装', special: false, badge: '非标定制' }
+        ],
+        '断桥窗': [
+          { suffix: '115系列三玻两腔隔音断桥铝系统窗', price: 598, orig: 1380, unit: '㎡', dim: '壁厚 2.0mm · PA66隔热条', mat: '双层/三层中空钢化玻璃', stock: '设计师渠道特价 · 包安装', special: true, badge: '特价 · 系统窗' },
+          { suffix: '极窄全景落地封窗 + 内开内倒高配方案', price: 720, orig: 1680, unit: '㎡', dim: '大玻璃抗风压加强中挺', mat: '进口执手五金 + 隐藏排水', stock: '杭州全城免费上门复尺', special: false, badge: '高配定制' }
+        ]
+      };
+
+      const tplList = catTemplates[brand.category] || catTemplates['整案定制'];
+      const generated = tplList.map((t, idx) => ({
+        id: `${brand.id}-p${idx + 1}`,
+        kind: brand.tab === 'materials' ? 'material' : 'custom',
+        category: brand.category,
+        brandId: brand.id,
+        brandName: brand.name,
+        title: `${brand.name} ${t.suffix}`,
+        svg: brand.art || 'cabinet',
+        isSpecial: t.special,
+        badge: t.badge,
+        price: t.price,
+        origPrice: t.orig,
+        unit: t.unit,
+        dimensions: t.dim,
+        material: t.mat,
+        stock: t.stock,
+        elevator: '常规货梯/楼梯均可顺利搬运入户',
+        canDisassemble: true,
+        spotNote: `${brand.name}杭州合作渠道直供，实物成色透明，可约现场核验并安排同城配送安装`,
+        inspect: [
+          { label: '材质核验', text: `${brand.name}原厂工艺标准，${t.mat}，细节收口工整无毛刺。` },
+          { label: '库存与交付', text: `${t.stock}，顾问可现场拍摄 10 秒自然光细节视频供您确认。` }
+        ]
+      }));
+
+      // 去重合并预置商品与动态品牌商品
+      const combined = [...existing, ...generated].slice(0, 3);
+      BRAND_PRODUCT_CACHE[brandId] = combined;
+      return combined;
+    }
+
+    function findProductById(pid) {
+      const fpd = FACTORY_PRODUCTS.find(p => p.id === pid);
+      if (fpd) return fpd;
+      const fromFeatured = FEATURED_PRODUCTS.find(p => p.id === pid);
+      if (fromFeatured) return fromFeatured;
+      for (const key of Object.keys(BRAND_PRODUCT_CACHE)) {
+        const found = BRAND_PRODUCT_CACHE[key].find(p => p.id === pid);
+        if (found) return found;
+      }
+      // 如果尚未打开过该品牌，遍历所有品牌生成缓存查找
+      for (const b of getAllBrandsFlat()) {
+        const list = getProductsForBrand(b.id);
+        const found = list.find(p => p.id === pid);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    /* =========================================================================
+       5. 首页 3 屏建筑展厅轮播图数据
+       ========================================================================= */
+    const HERO_BANNERS = [
+      {
+        tag: '闭店清样专场',
+        title: '杭州商场闭店清样季',
+        subtitle: '展厅大牌实物 3 折起 · 原相机核验现货',
+        cta: '逛特价清样',
+        bg: 'linear-gradient(135deg, #252220 0%, #3E332E 60%, #5B3C38 100%)',
+        accent: '#EA7F81',
+        artType: 'sofa',
+        onClick: () => openSpecialDealsSheet()
+      },
+      {
+        tag: '全屋定制直供',
+        title: '全屋定制大牌直供',
+        subtitle: '欧铂丽 / 司米 / 森湘居 · 展厅样柜与全案直配',
+        cta: '进入全屋定制',
+        bg: 'linear-gradient(135deg, #26313A 0%, #3A4B58 65%, #4A5E6C 100%)',
+        accent: '#F0B6A6',
+        artType: 'cabinet',
+        onClick: () => switchTab('custom')
+      },
+      {
+        tag: '大牌主材现货',
+        title: '大牌主材源头好货',
+        subtitle: '鹰牌 / 箭牌 / TATA 现货直发 · 杭州次日达',
+        cta: '选大牌主材',
+        bg: 'linear-gradient(135deg, #2B2A27 0%, #443E37 65%, #655243 100%)',
+        accent: '#E8B88A',
+        artType: 'tile',
+        onClick: () => switchTab('materials','reset')
+      }
+    ];
+
+    /* =========================================================================
+       6. 全局交互状态
+       ========================================================================= */
+    const state = {
+      activeTab: 'home', // 'home' | 'materials' | 'custom' | 'furniture' | 'me'
+      heroIndex: 0,
+      heroTimer: null,
+      searchQuery: '',
+
+      // Tab 2 & Tab 3 左侧激活大类
+      activeMaterialCat: '瓷砖',
+      activeCustomCat: '整案定制',
+
+      // Tab 4 家具筛选
+      matSeg: 'materials',
+      furnL1: '全部', furnL2: '全部', furnSort: 'default',
+      furnFilter: { supply: [], style: [], price: '', delivery: [] }, furnDraft: null,
+      factoryCat: '全部', factoryTags: [], favFactoryIds: [],
+      furnChip: '全部', // '全部' | '限时特价' | '展厅现货' | '可拆装入梯'
+
+      // Tab 5 我的：选品清单、收藏、预约看样
+      selectionIds: ['F-101', 'M-201'],
+      favoriteIds: ['F-101', 'F-102', 'C-301'],
+      bookings: [
+        {
+          id: 'BK-01',
+          productTitle: '意式极简云朵模块沙发 3.2m',
+          location: '杭州西湖区古墩路展厅',
+          dateText: '明天 14:30',
+          status: '已确认接待'
+        }
+      ],
+
+      // 实时顾问对话
+      chatMessages: [
+        {
+          sender: 'advisor',
+          text: '林设计师您好，我是您的杭州专属选材顾问小陈。发来任意单品或选品清单，我第一时间帮您核查展厅现货、拍细节视频并安排送装。',
+          time: '09:30'
+        }
+      ]
+    };
+
+    /* =========================================================================
+       7. 工具函数（格式化、Toast、复制）
+       ========================================================================= */
+    function fmtPrice(n) {
+      return '¥' + Math.round(n).toLocaleString('zh-CN');
+    }
+
+    function getNowHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast(successMsg);
+      }
+    }
+
+    function syncBadges() {
+      const badge = document.getElementById('meBadge');
+      if (state.selectionIds.length > 0) {
+        badge.textContent = state.selectionIds.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       8. 5 大底部 Tab 路由与动态标题
+       ========================================================================= */
+    function switchTab(tab) {
+      if (tab === 'custom') { state.matSeg = 'custom'; tab = 'materials'; }
+      else if (tab === 'materials' && arguments[1] === 'reset') { state.matSeg = 'materials'; }
+      state.activeTab = tab;
+      closePrimarySheet();
+      closeSecondarySheet();
+
+      const titles = {
+        home: '宅选优品',
+        materials: '宅选优品 - 主材',
+        factory: '宅选优品 - 工厂',
+        furniture: '宅选优品 - 家具',
+        me: '我的'
+      };
+      document.getElementById('navTitle').textContent = titles[tab] || '宅选优品';
+      if (tab === 'materials') document.getElementById('navTitle').textContent = state.matSeg === 'custom' ? '宅选优品 - 全屋定制' : '宅选优品 - 主材';
+
+      ['home', 'materials', 'furniture', 'factory', 'me'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tab) {
+          btn.className = 'flex flex-col items-center justify-center gap-1 py-0.5 text-coral font-semibold transition relative';
+        } else {
+          btn.className = 'flex flex-col items-center justify-center gap-1 py-0.5 text-muted hover:text-ink transition relative';
+        }
+      });
+
+      renderActiveTab();
+      if (tab === 'home') startHeroAutoplay();
+      else stopHeroAutoplay();
+    }
+
+    function renderActiveTab() {
+      const root = document.getElementById('tabView');
+      if (state.activeTab === 'home') root.innerHTML = renderHomeTab();
+      else if (state.activeTab === 'materials') root.innerHTML = renderSplitBrandTab();
+      else if (state.activeTab === 'factory') root.innerHTML = renderFactoryTab();
+      else if (state.activeTab === 'furniture') root.innerHTML = renderFurnitureTab();
+      else if (state.activeTab === 'me') root.innerHTML = renderMeTab();
+
+      if (state.activeTab === 'home') bindCarouselTouch();
+    }
+
+    /* =========================================================================
+       9. TAB 1: 首页（搜索 + 3屏轮播图 + 4宫格 + 限时特价横滑 + 甄选好货）
+       ========================================================================= */
+    function renderHomeTab() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const specialItems = FEATURED_PRODUCTS.filter(p => p.isSpecial);
+
+      // 实时搜索结果态（同时匹配品牌与商品）
+      if (q) {
+        const matchedBrands = getAllBrandsFlat().filter(b =>
+          `${b.name} ${b.en || ''} ${b.category} ${b.tagline}`.toLowerCase().includes(q)
+        );
+        const matchedProducts = FEATURED_PRODUCTS.filter(p =>
+          `${p.title} ${p.brandName} ${p.material} ${p.dimensions} ${p.space || ''} ${p.category || ''}`.toLowerCase().includes(q)
+        );
+
+        return `
+          <div class="h-full overflow-y-auto no-scrollbar px-3.5 pt-3 pb-6 space-y-4">
+            ${renderSearchBar()}
+            <div class="flex items-center justify-between text-[11px] text-muted">
+              <span>搜索 “<strong class="text-ink">${state.searchQuery}</strong>” · 品牌 ${matchedBrands.length} / 商品 ${matchedProducts.length}</span>
+              <button onclick="setSearchQuery('')" class="text-coral font-medium">清空</button>
+            </div>
+
+            ${matchedBrands.length > 0 ? `
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-ink">匹配品牌馆</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${matchedBrands.slice(0, 6).map(b => `
+                    <div onclick="openBrandShowroom('${b.id}')" class="soft-card rounded-xl p-3 flex flex-col items-center justify-center text-center cursor-pointer border border-line/70">
+                      <div class="text-xs font-bold text-ink">${b.name}</div>
+                      <div class="text-[10px] text-muted mt-0.5">${b.category} · ${b.pill}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${matchedProducts.length > 0 ? `
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-ink">匹配单品</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${matchedProducts.map(p => renderProductGridCard(p)).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${matchedBrands.length === 0 && matchedProducts.length === 0 ? `
+              <div class="soft-card rounded-2xl p-10 text-center space-y-1.5">
+                <div class="text-xs font-medium text-ink">未找到匹配结果</div>
+                <div class="text-[11px] text-muted">试试搜索“鹰牌”“欧铂丽”“沙发”“洞石”或“马桶”</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      const b = HERO_BANNERS[state.heroIndex];
+
+      return `
+        <div class="h-full overflow-y-auto no-scrollbar pb-7">
+          <!-- 1. 顶部紧凑搜索栏 -->
+          <div class="bg-white px-3.5 pt-2.5 pb-3">
+            ${renderSearchBar()}
+          </div>
+
+          <div class="px-3.5 pt-3 space-y-4">
+            <!-- 2. 醒目 3 屏自动轮播图（支持自动轮播、左右箭头、圆点、滑动切换） -->
+            <section id="heroCarousel" class="relative rounded-[18px] overflow-hidden shadow-md h-[166px] cursor-pointer" style="background:${b.bg};" onclick="triggerHeroSlide(${state.heroIndex})">
+              <!-- 右侧装饰建筑柔光图形 -->
+              <div class="absolute right-[-14px] top-3 w-[150px] h-[126px] rounded-2xl overflow-hidden opacity-25 pointer-events-none rotate-[-4deg] border border-white/20">
+                ${renderArtSVG(b.artType, '4:3')}
+              </div>
+
+              <!-- 轮播主内容 -->
+              <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/15 backdrop-blur-sm border border-white/15" style="color:${b.accent};">
+                    ${b.tag}
+                  </span>
+                  <span class="text-[10px] text-white/65 tabular-nums">${state.heroIndex + 1} / ${HERO_BANNERS.length}</span>
+                </div>
+
+                <div class="max-w-[78%] space-y-1">
+                  <h2 class="text-[18px] font-bold tracking-tight leading-snug">${b.title}</h2>
+                  <p class="text-[11px] text-white/80 leading-relaxed">${b.subtitle}</p>
+                </div>
+
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-ink text-[11px] font-semibold shadow-sm">
+                    ${b.cta} <span class="text-coral">›</span>
+                  </span>
+
+                  <!-- 轮播分页圆点 -->
+                  <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                    ${HERO_BANNERS.map((_, i) => `
+                      <button onclick="goHeroSlide(${i})" aria-label="轮播第${i + 1}页" class="h-1.5 rounded-full transition-all ${i === state.heroIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/40'}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 左右轻切换箭头 -->
+              <button onclick="event.stopPropagation(); stepHeroSlide(-1)" aria-label="上一张" class="absolute left-1.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-black/22 hover:bg-black/40 text-white text-xs flex items-center justify-center transition">‹</button>
+              <button onclick="event.stopPropagation(); stepHeroSlide(1)" aria-label="下一张" class="absolute right-1.5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-black/22 hover:bg-black/40 text-white text-xs flex items-center justify-center transition">›</button>
+            </section>
+
+            <!-- 3. 4 列极简快捷入口 -->
+            <section class="soft-card rounded-[16px] py-3.5 px-2 grid grid-cols-5 gap-0.5 text-center">
+              <button onclick="openSpecialDealsSheet()" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-coralTint text-coral flex items-center justify-center group-active:scale-95 transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-ink">特价清样</span>
+              </button>
+
+              <button onclick="switchTab('materials','reset')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-[#F4F5F7] text-ink flex items-center justify-center group-active:scale-95 transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-ink">大牌主材</span>
+              </button>
+
+              <button onclick="switchTab('custom')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-[#F4F5F7] text-ink flex items-center justify-center group-active:scale-95 transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M10 4v16M10 11h10"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-ink">全屋定制</span>
+              </button>
+
+              <button onclick="switchTab('furniture')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-[#F4F5F7] text-ink flex items-center justify-center group-active:scale-95 transition">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V11"/><path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-ink">现货家具</span>
+              </button>
+              <button onclick="switchTab('factory')" class="flex flex-col items-center gap-1.5 group"><div class="w-10 h-10 rounded-2xl bg-[#F4F5F7] text-ink flex items-center justify-center group-active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l6 3V9l6 3V5h3a1 1 0 0 1 1 1v14z"/><path d="M3 20h18"/></svg></div><span class="text-[11px] font-medium text-ink">源头工厂</span></button>
+            </section>
+
+            <!-- 4. 限时特价 · 品质严选（横向精选条） -->
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <h3 class="text-[15px] font-semibold text-ink">限时特价 · 品质严选</h3>
+                  <span class="px-1.5 py-0.5 rounded bg-coralTint text-coral text-[9px] font-semibold">3折起</span>
+                </div>
+                <button onclick="openSpecialDealsSheet()" class="text-[11px] text-muted hover:text-ink">全部 ›</button>
+              </div>
+
+              <div class="flex gap-2.5 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 pb-1">
+                ${specialItems.map(p => `
+                  <article onclick="openProductDetail('${p.id}')" class="soft-card w-[154px] shrink-0 rounded-[14px] overflow-hidden cursor-pointer border border-line/60">
+                    <div class="aspect-[4/3] w-full relative">
+                      ${renderArtSVG(p.svg, '4:3')}
+                      <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-coral text-white text-[9px] font-semibold">特价</span>
+                    </div>
+                    <div class="p-2.5 space-y-1">
+                      <div class="text-[12px] font-medium text-ink truncate">${p.title}</div>
+                      <div class="text-[10px] text-muted truncate tabular-nums">${p.dimensions}</div>
+                      <div class="flex items-baseline gap-1.5 pt-0.5">
+                        <span class="text-[14px] font-bold text-coral tabular-nums">${fmtPrice(p.price)}</span>
+                        <span class="text-[10px] text-muted line-through tabular-nums">${fmtPrice(p.origPrice)}</span>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- 5. 甄选好货（2列清爽画廊） -->
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[15px] font-semibold text-ink">甄选好货</h3>
+                <span class="text-[11px] text-muted">杭州展厅实物 · 尺寸透明</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${FEATURED_PRODUCTS.map(p => renderProductGridCard(p)).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearchBar() {
+      return `
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" value="${state.searchQuery}" oninput="setSearchQuery(this.value)" placeholder="搜索品牌或商品：鹰牌、欧铂丽、沙发、洞石..." class="w-full pl-9 pr-8 py-2 rounded-full bg-canvas border border-[#EBEBEB] text-[12px] text-ink placeholder:text-muted/80 focus:outline-none focus:border-coralPill transition" />
+          ${state.searchQuery ? `<button onclick="setSearchQuery('')" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">✕</button>` : ''}
+        </div>
+      `;
+    }
+
+    function renderProductGridCard(p) {
+      const added = state.selectionIds.includes(p.id);
+      return `
+        <article onclick="openProductDetail('${p.id}')" class="soft-card rounded-[14px] overflow-hidden flex flex-col cursor-pointer border border-line/60">
+          <div class="aspect-[4/3] w-full relative">
+            ${renderArtSVG(p.svg, '4:3')}
+            ${p.isSpecial
+              ? `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-coral text-white text-[9px] font-semibold">特价</span>`
+              : `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-white/90 text-ink/80 text-[9px] font-medium">${p.badge}</span>`
+            }
+          </div>
+          <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h4 class="text-[12px] font-medium text-ink leading-snug line-clamp-1">${p.title}</h4>
+              <p class="text-[10px] text-muted truncate mt-0.5 tabular-nums">${p.dimensions} · ${p.material}</p>
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <div class="flex items-baseline gap-1 flex-wrap">
+                <span class="text-[14px] font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'} tabular-nums">${fmtPrice(p.price)}</span>
+                <span class="text-[9px] text-muted">/${p.unit}</span>
+                ${p.origPrice && p.isSpecial ? `<span class="text-[9px] text-muted line-through tabular-nums">${fmtPrice(p.origPrice)}</span>` : ''}
+              </div>
+              <button onclick="event.stopPropagation(); toggleSelection('${p.id}')" title="${added ? '已在选品清单' : '加入选品清单'}" class="w-6 h-6 rounded-full border flex items-center justify-center text-xs transition shrink-0 ${added ? 'bg-coral text-white border-coral' : 'bg-canvas text-ink border-[#E2E2E2] hover:border-coral'}">
+                ${added ? '✓' : '+'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setSearchQuery(val) {
+      state.searchQuery = val;
+      renderActiveTab();
+    }
+
+    function goHeroSlide(idx) {
+      state.heroIndex = idx;
+      renderActiveTab();
+      startHeroAutoplay();
+    }
+
+    function stepHeroSlide(delta) {
+      state.heroIndex = (state.heroIndex + delta + HERO_BANNERS.length) % HERO_BANNERS.length;
+      renderActiveTab();
+      startHeroAutoplay();
+    }
+
+    function triggerHeroSlide(idx) {
+      HERO_BANNERS[idx].onClick();
+    }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      if (state.activeTab !== 'home' || state.searchQuery.trim()) return;
+      state.heroTimer = setInterval(() => {
+        if (state.activeTab === 'home' && !state.searchQuery.trim() && document.getElementById('primarySheet').classList.contains('hidden')) {
+          state.heroIndex = (state.heroIndex + 1) % HERO_BANNERS.length;
+          renderActiveTab();
+        }
+      }, 4000);
+    }
+
+    function stopHeroAutoplay() {
+      if (state.heroTimer) {
+        clearInterval(state.heroTimer);
+        state.heroTimer = null;
+      }
+    }
+
+    function bindCarouselTouch() {
+      const el = document.getElementById('heroCarousel');
+      if (!el) return;
+      let startX = 0;
+      el.addEventListener('touchstart', e => {
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      el.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 36) {
+          stepHeroSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    /* =========================================================================
+       10. TAB 2 (主材/硬装) & TAB 3 (全屋定制)：左侧分类竖栏 + 右侧纯白品牌大卡片
+       ========================================================================= */
+    function renderSplitBrandBody(mode) {
+      const isMaterials = mode === 'materials';
+      const dict = isMaterials ? MATERIAL_BRANDS : CUSTOM_BRANDS;
+      const cats = Object.keys(dict);
+      const activeCat = isMaterials ? state.activeMaterialCat : state.activeCustomCat;
+      const brands = dict[activeCat] || [];
+
+      return `
+        <div class="w-full h-full flex bg-white overflow-hidden">
+          <!-- 左侧 94px 垂直分类栏（精准还原参考图 #F8F8F8 底 + 珊瑚红 #EA7F81 圆角选中块） -->
+          <aside class="w-[94px] h-full bg-sidebar overflow-y-auto no-scrollbar py-1.5 shrink-0 border-r border-line">
+            ${cats.map(cat => {
+              const active = cat === activeCat;
+              return `
+                <button onclick="selectSplitCat('${mode}','${cat}')" class="w-full px-1 py-0.5 text-center">
+                  <div class="w-full py-3.5 px-1 rounded-[8px] text-[13px] transition ${active ? 'bg-coralPill text-ink font-semibold shadow-sm' : 'text-ink/85 font-normal hover:bg-black/[0.03]'}">
+                    ${cat}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </aside>
+
+          <!-- 右侧宽敞纯白品牌卡片列表 -->
+          <section class="flex-1 h-full overflow-y-auto no-scrollbar bg-[#FAFAFA] px-3.5 py-3 space-y-3">
+            ${brands.map(brand => `
+              <article onclick="openBrandShowroom('${brand.id}')" class="brand-card relative min-h-[108px] rounded-[12px] border border-line/80 px-4 py-4 flex items-center justify-center cursor-pointer">
+                <!-- 右上角精致现货/特价提示徽标 -->
+                <span class="absolute top-2 right-2.5 px-2 py-0.5 rounded-full bg-coralTint text-coral text-[9px] font-medium">
+                  ${brand.pill}
+                </span>
+
+                <!-- 居中品牌矢量徽标与副标 -->
+                <div class="pt-1 w-full flex items-center justify-center">
+                  ${renderBrandLogo(brand)}
+                </div>
+              </article>
+            `).join('')}
+
+            <!-- 底部轻引导 -->
+            <div class="py-3 text-center text-[10px] text-muted">
+              点击任意品牌进入品牌馆查看特价现货与参数
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSplitBrandTab() {
+      const seg = state.matSeg;
+      const tab = (key, label) => `
+        <button onclick="setMatSeg('${key}')" class="flex-1 py-1.5 rounded-full text-[12px] transition ${seg === key ? 'bg-white text-ink font-semibold shadow-sm' : 'text-muted'}">${label}</button>`;
+      return `
+        <div class="w-full h-full flex flex-col bg-white overflow-hidden">
+          <div class="px-4 pt-2.5 pb-2 bg-white border-b border-line shrink-0">
+            <div class="flex p-0.5 rounded-full bg-canvas">${tab('materials', '主材 / 硬装')}${tab('custom', '全屋定制')}</div>
+          </div>
+          <div class="flex-1 min-h-0">${renderSplitBrandBody(seg)}</div>
+        </div>`;
+    }
+    function setMatSeg(seg) {
+      state.matSeg = seg;
+      document.getElementById('navTitle').textContent = seg === 'custom' ? '宅选优品 - 全屋定制' : '宅选优品 - 主材';
+      renderActiveTab();
+    }
+
+    function selectSplitCat(mode, cat) {
+      if (mode === 'materials') state.activeMaterialCat = cat;
+      else state.activeCustomCat = cat;
+      renderActiveTab();
+    }
+
+    /* =========================================================================
+       11. TAB 4: 家具画廊（空间横滑 + 极简筛选胶囊 + 2列瀑布画廊）
+       ========================================================================= */
+    function matchFurn(p, f, l1, l2) {
+      if (p.kind !== 'furniture') return false;
+      if (l1 !== '全部' && p.l1 !== l1) return false;
+      if (l2 !== '全部' && p.l2 !== l2) return false;
+      if (f.supply.length) {
+        const ok = f.supply.some(x => (x === '限时特价' && p.isSpecial) || (x === '展厅现货' && !p.soldOut && p.stock.includes('现货')) || (x === '工厂可定制' && p.canCustom));
+        if (!ok) return false;
+      }
+      if (f.style.length && !f.style.includes(p.style)) return false;
+      if (f.price) { const r = FURN_PRICES[f.price]; if (!(p.price >= r[0] && p.price < r[1])) return false; }
+      if (f.delivery.includes('可拆装入电梯') && !p.canDisassemble) return false;
+      if (f.delivery.includes('支持改尺寸') && !p.canCustom) return false;
+      return true;
+    }
+    function furnFilterCount(f) { return f.supply.length + f.style.length + (f.price ? 1 : 0) + f.delivery.length; }
+    function getFurnList(f, l1, l2, sort) {
+      const num = p => parseInt(p.id.split('-')[1], 10);
+      const cmp = {
+        default: () => 0,
+        special: (a, b) => (b.isSpecial ? 1 : 0) - (a.isSpecial ? 1 : 0),
+        price_asc: (a, b) => a.price - b.price,
+        price_desc: (a, b) => b.price - a.price,
+        newest: (a, b) => num(b) - num(a)
+      }[sort] || (() => 0);
+      return FEATURED_PRODUCTS.filter(p => matchFurn(p, f, l1, l2)).map((p, i) => ({ p, i }))
+        .sort((x, y) => ((x.p.soldOut ? 1 : 0) - (y.p.soldOut ? 1 : 0)) || cmp(x.p, y.p) || (x.i - y.i)).map(o => o.p);
+    }
+
+    function renderFurnCard(p) {
+      const added = state.selectionIds.includes(p.id);
+      return `
+        <article onclick="openProductDetail('${p.id}')" class="soft-card rounded-[14px] overflow-hidden flex flex-col cursor-pointer border border-line/60">
+          <div class="aspect-[3/4] w-full relative">
+            ${renderArtSVG(p.svg, '3:4')}
+            ${p.soldOut ? '<div class="absolute inset-0 bg-white/60"></div>' : ''}
+            ${p.soldOut
+              ? `<span class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded bg-ink/80 text-white text-[9px] font-medium">已售</span>`
+              : p.isSpecial
+                ? `<span class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded bg-coral text-white text-[9px] font-semibold">特价</span>`
+                : `<span class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded bg-white/92 text-ink text-[9px] font-medium">${p.badge}</span>`}
+          </div>
+          <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h4 class="text-[12px] font-medium text-ink truncate">${p.title}</h4>
+              <p class="text-[10px] text-muted truncate mt-0.5 tabular-nums">${p.dimensions}</p>
+              <p class="text-[10px] text-muted/85 truncate">${p.l2} · ${p.style}</p>
+              <p class="text-[10px] ${p.soldOut ? 'text-muted' : 'text-ink/70'} truncate">${p.stock}</p>
+            </div>
+            ${p.soldOut ? `
+              <button onclick="event.stopPropagation(); openFactoryForProduct('${p.id}')" class="w-full py-1.5 rounded-full bg-coralTint text-coral text-[11px] font-medium">找工厂做同款 ›</button>
+            ` : `
+              <div class="flex items-center justify-between pt-0.5">
+                <div class="flex items-baseline gap-1 flex-wrap">
+                  <span class="text-[14px] font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'} tabular-nums">${fmtPrice(p.price)}</span>
+                  ${p.isSpecial ? `<span class="text-[9px] text-muted line-through tabular-nums">${fmtPrice(p.origPrice)}</span>` : ''}
+                </div>
+                <button onclick="event.stopPropagation(); toggleSelection('${p.id}')" class="w-6 h-6 rounded-full border flex items-center justify-center text-xs transition shrink-0 ${added ? 'bg-coral text-white border-coral' : 'bg-canvas text-ink border-[#E2E2E2]'}">${added ? '✓' : '+'}</button>
+              </div>`}
+          </div>
+        </article>`;
+    }
+
+    function renderFurnDrawer() {
+      const d = state.furnDraft;
+      const n = FEATURED_PRODUCTS.filter(p => matchFurn(p, d, state.furnL1, state.furnL2)).length;
+      const group = (title, type, opts, multi) => `
+        <div class="space-y-2">
+          <div class="text-[12px] font-semibold text-ink">${title}</div>
+          <div class="flex flex-wrap gap-2">
+            ${opts.map(o => {
+              const on = multi ? d[type].includes(o) : d[type] === o;
+              return `<button onclick="toggleDraft('${type}','${o}')" class="px-3 py-1.5 rounded-full text-[11px] border transition ${on ? 'bg-coralTint text-coral border-coralPill/60 font-medium' : 'bg-canvas text-ink/80 border-transparent'}">${o}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      return `
+        <div class="absolute inset-0 z-20 bg-black/40 flex flex-col justify-end animate-fade-in" onclick="closeFurnDrawer()">
+          <div onclick="event.stopPropagation()" class="bg-white rounded-t-[22px] max-h-[80%] flex flex-col animate-slide-up">
+            <div class="px-4 py-3 flex items-center justify-between border-b border-line shrink-0">
+              <span class="text-[14px] font-semibold text-ink">筛选</span>
+              <button onclick="closeFurnDrawer()" class="text-muted text-sm w-7 h-7">✕</button>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar px-4 py-3.5 space-y-4">
+              ${group('货源类型', 'supply', FURN_SUPPLY, true)}
+              ${group('设计风格', 'style', FURN_STYLES, true)}
+              ${group('价格区间', 'price', Object.keys(FURN_PRICES), false)}
+              ${group('交付属性', 'delivery', FURN_DELIVERY, true)}
+            </div>
+            <div class="px-4 pt-2.5 pb-5 border-t border-line flex gap-2.5 shrink-0">
+              <button onclick="resetDraft()" class="px-5 py-2.5 rounded-full border border-[#E2E2E2] text-[12px] text-ink">重置</button>
+              <button onclick="confirmDraft()" class="flex-1 py-2.5 rounded-full bg-coral text-white text-[12px] font-medium">确认查看（${n}件）</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderFurnitureTab() {
+      const f = state.furnFilter, l1 = state.furnL1, l2 = state.furnL2;
+      const l1s = ['全部', ...Object.keys(FURN_TAXONOMY)];
+      const items = getFurnList(f, l1, l2, state.furnSort);
+      const fc = furnFilterCount(f);
+      const pill = (on, click, label, n) => `
+        <button onclick="${click}" class="px-3 py-1 rounded-full text-[11px] shrink-0 border transition ${on ? 'bg-coralTint text-coral border-coralPill/60 font-medium' : 'bg-canvas text-muted border-transparent'}">${label}${n !== undefined ? `<span class="ml-1 text-[9px] opacity-70 tabular-nums">${n}</span>` : ''}</button>`;
+
+      let row2;
+      if (l1 === '全部') {
+        row2 = `<span class="text-[10px] text-muted shrink-0">热门</span>` + FURN_HOT.map(([a, b]) => pill(false, `jumpFurnCat('${a}','${b}')`, b)).join('');
+      } else {
+        const subs = ['全部', ...FURN_TAXONOMY[l1]];
+        row2 = subs.map(s => pill(l2 === s, `setFurnL2('${s}')`, s === '全部' ? '全部' + l1 : s,
+          FEATURED_PRODUCTS.filter(p => matchFurn(p, f, l1, s)).length)).join('');
+      }
+
+      const sorts = [['default', '综合'], ['special', '特价优先'], ['price', '价格'], ['newest', '最新']];
+      const priceArrow = state.furnSort === 'price_asc' ? '↑' : state.furnSort === 'price_desc' ? '↓' : '↕';
+      const sortBtn = ([k, label]) => {
+        const on = k === 'price' ? state.furnSort.startsWith('price') : state.furnSort === k;
+        return `<button onclick="setFurnSort('${k}')" class="text-[12px] shrink-0 ${on ? 'text-coral font-semibold' : 'text-ink/70'}">${label}${k === 'price' ? `<span class="text-[10px] ml-0.5">${priceArrow}</span>` : ''}</button>`;
+      };
+
+      const tags = [];
+      f.supply.forEach(v => tags.push(['supply', v])); f.style.forEach(v => tags.push(['style', v]));
+      if (f.price) tags.push(['price', f.price]); f.delivery.forEach(v => tags.push(['delivery', v]));
+
+      return `
+        <div class="h-full flex flex-col bg-canvas relative overflow-hidden">
+          <div class="bg-white border-b border-line shrink-0">
+            <div class="px-4 pt-2.5 flex items-center gap-5 overflow-x-auto no-scrollbar">
+              ${l1s.map(c => `
+                <button onclick="setFurnL1('${c}')" class="pb-1.5 text-[13px] shrink-0 relative transition ${l1 === c ? 'font-semibold text-coral' : 'text-ink/80'}">
+                  ${c}${l1 === c ? '<span class="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-coral"></span>' : ''}
+                </button>`).join('')}
+            </div>
+            <div class="px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white">${row2}</div>
+            <div class="px-4 h-[36px] flex items-center justify-between border-t border-line/70">
+              <div class="flex items-center gap-4">${sorts.map(sortBtn).join('')}</div>
+              <button onclick="openFurnDrawer()" class="text-[12px] flex items-center gap-1 ${fc ? 'text-coral font-semibold' : 'text-ink/80'}">筛选${fc ? `<span class="min-w-[15px] h-[15px] rounded-full bg-coral text-white text-[9px] flex items-center justify-center">${fc}</span>` : ' ▾'}</button>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-2.5 pb-7">
+            ${tags.length ? `
+              <div class="flex items-center gap-1.5 flex-wrap pb-2.5">
+                ${tags.map(([t, v]) => `<button onclick="removeFurnTag('${t}','${v}')" class="px-2.5 py-1 rounded-full bg-white border border-line text-[10px] text-ink">${v} <span class="text-muted ml-0.5">×</span></button>`).join('')}
+                <button onclick="clearFurnFilter()" class="text-[10px] text-coral px-1">清空</button>
+              </div>` : ''}
+            <div class="text-[10px] text-muted pb-2 px-0.5">共 ${items.length} 件${l1 !== '全部' ? ` · ${l1}${l2 !== '全部' ? ' / ' + l2 : ''}` : ''}</div>
+            ${items.length === 0 ? `
+              <div class="soft-card rounded-2xl p-9 text-center space-y-2.5">
+                <div class="text-xs text-muted">当前条件下暂无匹配家具</div>
+                <div class="flex items-center justify-center gap-4">
+                  ${fc ? `<button onclick="clearFurnFilter()" class="text-xs text-coral font-medium">清空筛选</button>` : ''}
+                  <button onclick="jumpFactoryFromCat()" class="text-xs text-coral font-medium">找工厂定制 ›</button>
+                </div>
+              </div>` : `<div class="grid grid-cols-2 gap-2.5">${items.map(renderFurnCard).join('')}</div>`}
+          </div>
+          ${state.furnDraft ? renderFurnDrawer() : ''}
+        </div>`;
+    }
+
+    function setFurnL1(c) { state.furnL1 = c; state.furnL2 = '全部'; renderActiveTab(); }
+    function setFurnL2(c) { state.furnL2 = c; renderActiveTab(); }
+    function jumpFurnCat(a, b) { state.furnL1 = a; state.furnL2 = b; renderActiveTab(); }
+    function setFurnSort(k) {
+      if (k === 'price') state.furnSort = state.furnSort === 'price_asc' ? 'price_desc' : 'price_asc';
+      else state.furnSort = k;
+      renderActiveTab();
+    }
+    function openFurnDrawer() { state.furnDraft = JSON.parse(JSON.stringify(state.furnFilter)); renderActiveTab(); }
+    function closeFurnDrawer() { state.furnDraft = null; renderActiveTab(); }
+    function toggleDraft(type, val) {
+      const d = state.furnDraft;
+      if (type === 'price') d.price = d.price === val ? '' : val;
+      else { const i = d[type].indexOf(val); if (i >= 0) d[type].splice(i, 1); else d[type].push(val); }
+      renderActiveTab();
+    }
+    function resetDraft() { state.furnDraft = { supply: [], style: [], price: '', delivery: [] }; renderActiveTab(); }
+    function confirmDraft() { state.furnFilter = state.furnDraft; state.furnDraft = null; renderActiveTab(); }
+    function removeFurnTag(type, val) {
+      const f = state.furnFilter;
+      if (type === 'price') f.price = ''; else f[type] = f[type].filter(x => x !== val);
+      renderActiveTab();
+    }
+    function clearFurnFilter() { state.furnFilter = { supply: [], style: [], price: '', delivery: [] }; renderActiveTab(); }
+    function resetFurnFilter() { state.furnL1 = '全部'; state.furnL2 = '全部'; clearFurnFilter(); }
+
+    /* 家具 → 工厂 的流量衔接 */
+    function craftForFurn(l1, l2) {
+      if (l1 === '沙发') return '软体沙发厂';
+      if (l2 === '岩板/奢石餐桌' || l1 === '茶几电视柜') return '岩板/奢石厂';
+      if (l1 === '软装摆件') return '灯饰/软装厂';
+      return '实木家具厂';
+    }
+    function openFactoryForProduct(pid) {
+      const p = findProductById(pid); if (!p) return;
+      state.factoryCat = craftForFurn(p.l1, p.l2); state.factoryTags = [];
+      showToast('已为你筛出「' + state.factoryCat + '」，可发图定制同款');
+      switchTab('factory');
+    }
+    function jumpFactoryFromCat() {
+      state.factoryCat = craftForFurn(state.furnL1, state.furnL2); state.factoryTags = [];
+      switchTab('factory');
+    }
+
+    /* =========================================================================
+       工厂 Tab：工艺分类 + 服务能力筛选 + 工厂名片流
+       ========================================================================= */
+    function renderFactoryTab() {
+      const cat = state.factoryCat, tags = state.factoryTags;
+      const list = FACTORIES.filter(fa => (cat === '全部' || fa.craft === cat) && tags.every(t => fa.tags.includes(t)));
+      return `
+        <div class="h-full flex flex-col bg-canvas">
+          <div class="bg-white border-b border-line shrink-0">
+            <div class="px-4 pt-2.5 flex items-center gap-5 overflow-x-auto no-scrollbar">
+              ${FACTORY_CRAFTS.map(c => `
+                <button onclick="setFactoryCraft('${c}')" class="pb-1.5 text-[13px] shrink-0 relative transition ${cat === c ? 'font-semibold text-coral' : 'text-ink/80'}">
+                  ${c === '全部' ? '全部工厂' : c}${cat === c ? '<span class="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-coral"></span>' : ''}
+                </button>`).join('')}
+            </div>
+            <div class="px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${FACTORY_TAGS.map(t => `
+                <button onclick="toggleFactoryTag('${t}')" class="px-3 py-1 rounded-full text-[11px] shrink-0 border transition ${tags.includes(t) ? 'bg-coralTint text-coral border-coralPill/60 font-medium' : 'bg-canvas text-muted border-transparent'}">${t}</button>`).join('')}
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-2.5 pb-7 space-y-3">
+            <div class="text-[10px] text-muted px-0.5">共 ${list.length} 家源头工厂 · 出厂价直供</div>
+            ${list.length === 0 ? `
+              <div class="soft-card rounded-2xl p-9 text-center space-y-2">
+                <div class="text-xs text-muted">暂无同时满足条件的工厂</div>
+                <button onclick="state.factoryCat='全部';state.factoryTags=[];renderActiveTab()" class="text-xs text-coral font-medium">清空条件</button>
+              </div>` : list.map(fa => `
+              <article onclick="openFactoryShowroom('${fa.id}')" class="soft-card rounded-[16px] p-3.5 space-y-3 cursor-pointer border border-line/60">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h4 class="text-[14px] font-semibold text-ink truncate">${fa.name}</h4>
+                    <div class="text-[10px] text-muted mt-0.5">${fa.loc} · ${fa.lead}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-canvas text-[10px] text-ink/75 shrink-0">${fa.craft}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${fa.tags.map(t => `<span class="px-2 py-0.5 rounded bg-coralTint text-coral text-[9px] font-medium">${t}</span>`).join('')}
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${fa.works.map(w => `
+                    <div onclick="event.stopPropagation(); openProductDetail('${w.id}')" class="space-y-1">
+                      <div class="aspect-[4/3] rounded-lg overflow-hidden border border-line">${renderArtSVG(w.svg, '4:3')}</div>
+                      <div class="text-[10px] text-ink/80 truncate">${w.title}</div>
+                      <div class="text-[11px] font-semibold text-ink tabular-nums">${fmtPrice(w.price)}<span class="text-[9px] text-muted font-normal">/${w.unit || '件'}</span></div>
+                    </div>`).join('')}
+                </div>
+              </article>`).join('')}
+          </div>
+        </div>`;
+    }
+    function setFactoryCraft(c) { state.factoryCat = c; renderActiveTab(); }
+    function toggleFactoryTag(t) {
+      const i = state.factoryTags.indexOf(t);
+      if (i >= 0) state.factoryTags.splice(i, 1); else state.factoryTags.push(t);
+      renderActiveTab();
+    }
+    function toggleFavFactory(id) {
+      const i = state.favFactoryIds.indexOf(id);
+      if (i >= 0) { state.favFactoryIds.splice(i, 1); showToast('已取消收藏工厂'); } else { state.favFactoryIds.push(id); showToast('已收藏工厂'); }
+      openFactoryShowroom(id);
+    }
+    function bookFactory(id, type) {
+      const fa = FACTORIES.find(x => x.id === id); if (!fa) return;
+      state.bookings.push({ id: 'BK-' + (state.bookings.length + 1).toString().padStart(2, '0'), productTitle: fa.name + (type === 'swatch' ? ' · 寄色板' : ' · 预约看厂'),
+        location: fa.loc, dateText: type === 'swatch' ? '1-2天寄达' : '待顾问确认时间', status: '待顾问确认' });
+      showToast(type === 'swatch' ? '色板申请已提交，顾问将与你确认地址' : '看厂预约已提交，顾问稍后联系你');
+    }
+    function openFactoryShowroom(id) {
+      const fa = FACTORIES.find(x => x.id === id); if (!fa) return;
+      const fav = state.favFactoryIds.includes(id);
+      const sheet = document.getElementById('primarySheet');
+      sheet.innerHTML = `
+        <div class="bg-white border-b border-line px-4 h-[46px] flex items-center justify-between shrink-0">
+          <button onclick="closePrimarySheet()" class="text-xs font-medium text-ink">← 返回</button>
+          <span class="text-[14px] font-semibold text-ink truncate max-w-[200px]">${fa.name}</span>
+          <span class="w-8"></span>
+        </div>
+        <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 pb-4 space-y-3.5">
+          <div class="soft-card rounded-[16px] p-4 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-canvas rounded-xl py-2.5"><div class="text-[10px] text-muted">起订量</div><div class="text-[12px] font-semibold text-ink mt-0.5">${fa.moq}</div></div>
+              <div class="bg-canvas rounded-xl py-2.5"><div class="text-[10px] text-muted">常规交期</div><div class="text-[12px] font-semibold text-ink mt-0.5">${fa.lead.replace('交付', '')}</div></div>
+              <div class="bg-canvas rounded-xl py-2.5"><div class="text-[10px] text-muted">质保</div><div class="text-[11px] font-semibold text-ink mt-0.5 px-1">${fa.warranty}</div></div>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed">${fa.desc}</p>
+            <div class="flex flex-wrap gap-1.5">${fa.tags.map(t => `<span class="px-2 py-0.5 rounded bg-coralTint text-coral text-[9px] font-medium">${t}</span>`).join('')}</div>
+            <div class="text-[10px] text-muted">${fa.loc} · ${fa.craft}</div>
+          </div>
+          <button onclick="bookFactory('${fa.id}','swatch')" class="w-full py-3 rounded-[14px] bg-white border border-coralPill/50 text-coral text-[13px] font-medium">申请寄色板 / 皮样（免费 · 1-2天寄达）</button>
+          <div class="text-[13px] font-semibold text-ink px-0.5">代表款式（${fa.works.length}）</div>
+          <div class="space-y-2.5">
+            ${fa.works.map(w => `
+              <article onclick="openProductDetail('${w.id}', true)" class="soft-card rounded-[14px] p-3 flex gap-3 cursor-pointer border border-line/60">
+                <div class="w-[96px] h-[84px] rounded-xl overflow-hidden border border-line shrink-0">${renderArtSVG(w.svg, '4:3')}</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <h4 class="text-[13px] font-semibold text-ink line-clamp-1">${w.title}</h4>
+                    <div class="text-[10px] text-muted truncate mt-0.5 tabular-nums">${w.dims}</div>
+                    <div class="text-[10px] text-ink/75 truncate mt-0.5">${w.material}</div>
+                  </div>
+                  <div class="text-[15px] font-bold text-ink tabular-nums">${fmtPrice(w.price)}<span class="text-[10px] text-muted font-normal">/${w.unit || '件'} · 出厂价</span></div>
+                </div>
+              </article>`).join('')}
+          </div>
+        </div>
+        <div class="bg-white border-t border-line px-3.5 pt-2.5 pb-5 flex items-center gap-2 shrink-0">
+          <button onclick="toggleFavFactory('${fa.id}')" class="px-3 py-2.5 rounded-full border border-[#E2E2E2] text-[12px] ${fav ? 'text-coral border-coralPill/60' : 'text-ink'}">${fav ? '★ 已收藏' : '☆ 收藏'}</button>
+          <button onclick="bookFactory('${fa.id}','visit')" class="flex-1 py-2.5 rounded-full border border-[#E2E2E2] text-[12px] text-ink">预约看厂</button>
+          <button onclick="openAdvisorChat(null, '${fa.name}')" class="flex-1 py-2.5 rounded-full bg-coral text-white text-[12px] font-medium">发图定制 / 咨询</button>
+        </div>`;
+      sheet.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       12. TAB 5: 我的（极致清爽设计师工作台）
+       ========================================================================= */
+    function renderMeTab() {
+      const selectedItems = state.selectionIds.map(id => findProductById(id)).filter(Boolean);
+      const totalEstimate = selectedItems.reduce((sum, p) => sum + p.price, 0);
+
+      return `
+        <div class="h-full overflow-y-auto no-scrollbar p-3.5 pb-8 space-y-3.5">
+          <!-- 1. 设计师名片与 3 项数据统计 -->
+          <section class="soft-card rounded-[18px] p-4 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-ink text-white flex items-center justify-center text-base font-semibold shrink-0">林</div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-[15px] font-semibold text-ink truncate">林设计师 · 独立全案工作室</h2>
+                <p class="text-[11px] text-muted mt-0.5">杭州 · 认证合作设计师</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-coralTint text-coral text-[10px] font-semibold shrink-0">设计师端</span>
+            </div>
+
+            <div class="grid grid-cols-3 pt-3 border-t border-line text-center">
+              <div class="space-y-0.5">
+                <div class="text-[17px] font-bold text-ink tabular-nums">${selectedItems.length}</div>
+                <div class="text-[10px] text-muted">选品清单</div>
+              </div>
+              <button onclick="openFavoritesModal()" class="space-y-0.5 hover:opacity-75">
+                <div class="text-[17px] font-bold text-ink tabular-nums">${state.favoriteIds.length}</div>
+                <div class="text-[10px] text-muted">我的收藏</div>
+              </button>
+              <button onclick="openBookingsModal()" class="space-y-0.5 hover:opacity-75">
+                <div class="text-[17px] font-bold text-ink tabular-nums">${state.bookings.length}</div>
+                <div class="text-[10px] text-muted">预约看样</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. 我的选品清单（一键复制参数 / 整单发给顾问） -->
+          <section class="soft-card rounded-[18px] overflow-hidden">
+            <div class="px-4 py-3.5 border-b border-line flex items-center justify-between">
+              <div>
+                <h3 class="text-[14px] font-semibold text-ink">我的选品清单</h3>
+                <p class="text-[10px] text-muted mt-0.5 tabular-nums">
+                  共 ${selectedItems.length} 件${selectedItems.length > 0 ? ` · 合计参考 ${fmtPrice(totalEstimate)}` : ''}
+                </p>
+              </div>
+              ${selectedItems.length > 0 ? `
+                <button onclick="copySelectionListSummary()" class="px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-canvas text-[10px] font-medium text-ink hover:border-coral">
+                  一键复制参数
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="p-3.5 space-y-3">
+              ${selectedItems.length === 0 ? `
+                <div class="py-6 text-center space-y-2">
+                  <div class="text-xs text-muted">选品清单还是空的</div>
+                  <button onclick="switchTab('home')" class="text-xs text-coral font-medium">去首页挑几件好货 →</button>
+                </div>
+              ` : `
+                ${selectedItems.map(p => `
+                  <div class="flex items-center gap-3 pb-3 border-b border-line last:border-b-0 last:pb-0">
+                    <div onclick="openProductDetail('${p.id}')" class="w-14 h-12 rounded-xl overflow-hidden border border-line shrink-0 cursor-pointer">
+                      ${renderArtSVG(p.svg, '4:3')}
+                    </div>
+                    <div onclick="openProductDetail('${p.id}')" class="flex-1 min-w-0 cursor-pointer">
+                      <div class="text-[12px] font-medium text-ink truncate">${p.title}</div>
+                      <div class="text-[10px] text-muted truncate mt-0.5 tabular-nums">${p.dimensions}</div>
+                      <div class="flex items-baseline gap-1.5 mt-0.5 tabular-nums">
+                        <span class="text-[13px] font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'}">${fmtPrice(p.price)}</span>
+                        <span class="text-[9px] text-muted">/${p.unit}</span>
+                      </div>
+                    </div>
+                    <button onclick="toggleSelection('${p.id}')" class="text-[11px] text-muted hover:text-coral px-2 py-1 shrink-0">移除</button>
+                  </div>
+                `).join('')}
+
+                <button onclick="sendSelectionListToAdvisor()" class="w-full mt-1 py-2.5 rounded-full bg-coral text-white text-xs font-semibold shadow-sm hover:opacity-95 transition">
+                  将整份选品清单发给选品顾问（核查库存/排期）
+                </button>
+              `}
+            </div>
+          </section>
+
+          <!-- 3. 我的收藏 & 预约看样记录 快捷卡片 -->
+          <section class="soft-card rounded-[18px] divide-y divide-line overflow-hidden">
+            <button onclick="openFavoritesModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-canvas/70 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-coralTint text-coral flex items-center justify-center text-xs">♥</span>
+                <span class="text-[13px] font-medium text-ink">我的收藏</span>
+              </div>
+              <span class="text-xs text-muted tabular-nums">${state.favoriteIds.length} 件 ›</span>
+            </button>
+
+            <button onclick="openBookingsModal()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-canvas/70 transition">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-[#F3F4F6] text-ink flex items-center justify-center text-xs">约</span>
+                <span class="text-[13px] font-medium text-ink">预约看样记录</span>
+              </div>
+              <span class="text-xs text-muted tabular-nums">${state.bookings.length} 条 ›</span>
+            </button>
+          </section>
+
+          <!-- 4. 专属选品顾问直连卡片 -->
+          <section onclick="openAdvisorChat(null)" class="soft-card rounded-[18px] p-4 flex items-center justify-between cursor-pointer border border-line hover:border-coralPill transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center relative shrink-0">
+                陈
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+              </div>
+              <div>
+                <div class="text-[13px] font-semibold text-ink">专属选品顾问 · 小陈</div>
+                <div class="text-[11px] text-muted mt-0.5">杭州全城查库存 · 拍实拍视频 · 约看展厅</div>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-ink text-white text-[11px] font-medium shrink-0">立即咨询</span>
+          </section>
+        </div>
+      `;
+    }
+
+    function copySelectionListSummary() {
+      const items = state.selectionIds.map(id => findProductById(id)).filter(Boolean);
+      if (!items.length) return;
+      const lines = items.map((p, i) => `${i + 1}. ${p.title}\n   规格：${p.dimensions} | 材质：${p.material}\n   参考价：${fmtPrice(p.price)}/${p.unit}`);
+      copyText(`【宅选优品 · 设计师选品清单】\n${lines.join('\n')}`, '已复制全部选品规格参数');
+    }
+
+    /* =========================================================================
+       13. 品牌馆商品列表浮层 & 特价专场浮层
+       ========================================================================= */
+    function openBrandShowroom(brandId) {
+      const brand = getAllBrandsFlat().find(b => b.id === brandId);
+      if (!brand) return;
+      const products = getProductsForBrand(brandId);
+
+      const sheet = document.getElementById('primarySheet');
+      sheet.innerHTML = `
+        <div class="bg-white border-b border-line px-4 h-[46px] flex items-center justify-between shrink-0">
+          <button onclick="closePrimarySheet()" class="text-xs font-medium text-ink flex items-center gap-1">
+            <span>← 返回</span>
+          </button>
+          <span class="text-[14px] font-semibold text-ink truncate max-w-[180px]">${brand.name} · 品牌馆</span>
+          <button onclick="openAdvisorChat(null, '${brand.name}')" class="text-[11px] text-coral font-medium">问顾问</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 pb-8 space-y-3.5">
+          <!-- 品牌头卡 -->
+          <div class="soft-card rounded-[16px] p-4 space-y-3 text-center">
+            <div class="py-1 flex items-center justify-center">${renderBrandLogo(brand)}</div>
+            <p class="text-[11px] text-muted leading-relaxed text-left bg-canvas rounded-xl p-3">${brand.desc}</p>
+            <div class="flex items-center justify-between text-[10px] text-muted pt-0.5">
+              <span>分类：${brand.category}</span>
+              <span class="text-coral font-medium">${brand.pill} · 杭州现货/直供</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-0.5">
+            <h3 class="text-[13px] font-semibold text-ink">品牌精选商品（${products.length}）</h3>
+            <span class="text-[10px] text-muted">点击商品查看实拍与规格</span>
+          </div>
+
+          <!-- 品牌商品列表 -->
+          <div class="space-y-2.5">
+            ${products.map(p => {
+              const added = state.selectionIds.includes(p.id);
+              return `
+                <article onclick="openProductDetail('${p.id}', true)" class="soft-card rounded-[14px] p-3 flex gap-3 cursor-pointer border border-line/60">
+                  <div class="w-[96px] h-[84px] rounded-xl overflow-hidden border border-line shrink-0 relative">
+                    ${renderArtSVG(p.svg, '4:3')}
+                    ${p.isSpecial ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-coral text-white text-[8px] font-semibold">特价</span>` : ''}
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                      <h4 class="text-[13px] font-semibold text-ink leading-snug line-clamp-1">${p.title}</h4>
+                      <div class="text-[10px] text-muted truncate mt-0.5 tabular-nums">${p.dimensions}</div>
+                      <div class="text-[10px] text-ink/75 truncate mt-0.5">${p.stock}</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="text-[15px] font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'} tabular-nums">${fmtPrice(p.price)}</span>
+                        <span class="text-[10px] text-muted">/${p.unit}</span>
+                        ${p.isSpecial ? `<span class="text-[10px] text-muted line-through tabular-nums">${fmtPrice(p.origPrice)}</span>` : ''}
+                      </div>
+                      <button onclick="event.stopPropagation(); toggleSelection('${p.id}'); openBrandShowroom('${brand.id}')" class="w-6 h-6 rounded-full border flex items-center justify-center text-xs ${added ? 'bg-coral text-white border-coral' : 'bg-canvas text-ink border-[#E2E2E2]'}">
+                        ${added ? '✓' : '+'}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      sheet.classList.remove('hidden');
+    }
+
+    function openSpecialDealsSheet() {
+      const specials = FEATURED_PRODUCTS.filter(p => p.isSpecial);
+      const sheet = document.getElementById('primarySheet');
+      sheet.innerHTML = `
+        <div class="bg-white border-b border-line px-4 h-[46px] flex items-center justify-between shrink-0">
+          <button onclick="closePrimarySheet()" class="text-xs font-medium text-ink">← 返回</button>
+          <span class="text-[14px] font-semibold text-ink">杭州闭店清样 · 限时特价</span>
+          <span class="text-[10px] text-coral font-semibold">3折起</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 pb-8 space-y-3">
+          <div class="rounded-[16px] p-4 text-white space-y-1" style="background:linear-gradient(135deg,#252220,#583634);">
+            <div class="text-[10px] text-coralPill font-medium">杭州展厅实物现货 · 先约先得</div>
+            <div class="text-[16px] font-bold">大牌展厅撤样精选（${specials.length}款在售）</div>
+            <div class="text-[11px] text-white/75">均附 10 秒原相机质检细节与透明成色说明</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${specials.map(p => `
+              <article onclick="openProductDetail('${p.id}', true)" class="soft-card rounded-[14px] overflow-hidden cursor-pointer border border-line/60">
+                <div class="aspect-[4/3] w-full relative">
+                  ${renderArtSVG(p.svg, '4:3')}
+                  <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-coral text-white text-[9px] font-semibold">${p.badge}</span>
+                </div>
+                <div class="p-2.5 space-y-1">
+                  <div class="text-[12px] font-medium text-ink truncate">${p.title}</div>
+                  <div class="text-[10px] text-muted truncate tabular-nums">${p.dimensions}</div>
+                  <div class="flex items-baseline gap-1.5 pt-0.5">
+                    <span class="text-[14px] font-bold text-coral tabular-nums">${fmtPrice(p.price)}</span>
+                    <span class="text-[10px] text-muted line-through tabular-nums">${fmtPrice(p.origPrice)}</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      sheet.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       14. 共享商品详情浮层（10秒实拍质检 + 存无水印图 + 复制参数 + 选品顾问）
+       ========================================================================= */
+    function openProductDetail(productId, useSecondary = false) {
+      const p = findProductById(productId);
+      if (!p) return;
+
+      const sheetId = useSecondary ? 'secondarySheet' : 'primarySheet';
+      const closeFn = useSecondary ? 'closeSecondarySheet()' : 'closePrimarySheet()';
+      const sheet = document.getElementById(sheetId);
+
+      const added = state.selectionIds.includes(p.id);
+      const fav = state.favoriteIds.includes(p.id);
+
+      sheet.innerHTML = `
+        <!-- 顶栏 -->
+        <div class="bg-white border-b border-line px-4 h-[46px] flex items-center justify-between shrink-0">
+          <button onclick="${closeFn}" class="text-xs font-medium text-ink">← 返回</button>
+          <span class="text-[13px] font-semibold text-ink truncate max-w-[180px]">${p.brandName}</span>
+          <button onclick="openBookingModal('${p.id}')" class="text-[11px] text-coral font-medium">预约看样</button>
+        </div>
+
+        <!-- 滚动内容 -->
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-6 bg-canvas">
+          <!-- 主视觉图 + 10秒实拍细节按钮 -->
+          <div class="w-full h-[242px] relative bg-white border-b border-line">
+            ${renderArtSVG(p.svg, '4:3')}
+            ${p.isSpecial
+              ? `<span class="absolute top-3 left-3.5 px-2.5 py-0.5 rounded-full bg-coral text-white text-[10px] font-semibold shadow-sm">${p.badge}</span>`
+              : `<span class="absolute top-3 left-3.5 px-2.5 py-0.5 rounded-full bg-white/92 text-ink text-[10px] font-medium border border-line">${p.badge}</span>`
+            }
+            <button onclick="openRawInspectionModal('${p.id}')" class="absolute bottom-3.5 left-3.5 px-3 py-1.5 rounded-full bg-ink/82 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 hover:bg-ink transition shadow-sm">
+              <span class="text-[9px] text-coralPill">▶</span>
+              <span>10秒实拍细节</span>
+            </button>
+          </div>
+
+          <div class="p-3.5 space-y-3">
+            <!-- 价格与标题卡（清晰透明直显价格） -->
+            <div class="soft-card rounded-[16px] p-4 space-y-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-[22px] font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'} tabular-nums">${fmtPrice(p.price)}</span>
+                  <span class="text-xs text-muted">/${p.unit}</span>
+                  ${p.origPrice ? `<span class="text-xs text-muted line-through tabular-nums">市场价 ${fmtPrice(p.origPrice)}</span>` : ''}
+                </div>
+                ${p.isSpecial ? `<span class="px-2 py-0.5 rounded bg-coralTint text-coral text-[10px] font-semibold shrink-0">特价</span>` : ''}
+              </div>
+              <h2 class="text-[15px] font-semibold text-ink leading-snug">${p.title}</h2>
+              <p class="text-[11px] text-muted">${p.brandName} · ${p.stock}</p>
+            </div>
+
+            <!-- 设计师快捷效率按钮（一键存无水印图 & 复制参数做方案） -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="saveNoWatermarkImage('${p.id}')" class="soft-card py-2.5 px-3 rounded-[14px] border border-line hover:border-coralPill text-[11px] font-medium text-ink flex items-center justify-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>一键存无水印图</span>
+              </button>
+              <button onclick="copyProductSpecs('${p.id}')" class="soft-card py-2.5 px-3 rounded-[14px] border border-line hover:border-coralPill text-[11px] font-medium text-ink flex items-center justify-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制参数做方案</span>
+              </button>
+            </div>
+
+            <!-- 透明规格参数表 -->
+            <div class="soft-card rounded-[16px] p-4 space-y-2.5">
+              <div class="text-[13px] font-semibold text-ink">规格与现货实况</div>
+              <div class="divide-y divide-line text-[11px]">
+                <div class="py-2 flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">尺寸规格</span>
+                  <span class="text-ink font-medium text-right tabular-nums">${p.dimensions}</span>
+                </div>
+                <div class="py-2 flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">主材质</span>
+                  <span class="text-ink font-medium text-right">${p.material}</span>
+                </div>
+                <div class="py-2 flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">库存状态</span>
+                  <span class="text-coral font-medium text-right">${p.stock}</span>
+                </div>
+                <div class="py-2 flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">拆装 / 搬运说明</span>
+                  <span class="text-ink font-medium text-right">${p.elevator}</span>
+                </div>
+                <div class="pt-2 flex items-start justify-between gap-3">
+                  <span class="text-muted shrink-0">现货说明</span>
+                  <span class="text-ink/85 text-right leading-relaxed">${p.spotNote}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 固定底部栏：收藏 + 加入选品清单 + 发给选品顾问 -->
+        <div class="bg-white border-t border-line px-3.5 py-2.5 pb-5 flex items-center gap-2.5 shrink-0">
+          <button onclick="toggleFavorite('${p.id}', ${useSecondary})" class="flex flex-col items-center justify-center px-2.5 py-1 text-[10px] ${fav ? 'text-coral' : 'text-muted'} shrink-0">
+            <span class="text-[17px] leading-none">${fav ? '♥' : '♡'}</span>
+            <span class="mt-0.5">${fav ? '已收藏' : '收藏'}</span>
+          </button>
+
+          <button onclick="toggleSelection('${p.id}', ${useSecondary})" class="flex-1 py-2.5 rounded-full border text-xs font-medium transition ${added ? 'border-coral bg-coralTint text-coral' : 'border-ink bg-white text-ink hover:bg-canvas'}">
+            ${added ? '✓ 已加选品清单' : '加入选品清单'}
+          </button>
+
+          <button onclick="openAdvisorChat('${p.id}')" class="flex-1 py-2.5 rounded-full bg-coral text-white text-xs font-semibold shadow-sm hover:opacity-95 transition">
+            发给选品顾问
+          </button>
+        </div>
+      `;
+
+      sheet.classList.remove('hidden');
+    }
+
+    function saveNoWatermarkImage(pid) {
+      const p = findProductById(pid);
+      showToast(`已保存「${p ? p.title : '该商品'}」高清无水印图到相册`);
+    }
+
+    function copyProductSpecs(pid) {
+      const p = findProductById(pid);
+      if (!p) return;
+      const text = `【${p.title}】\n品牌/来源：${p.brandName}\n尺寸规格：${p.dimensions}\n主材质：${p.material}\n库存状态：${p.stock}\n参考价：${fmtPrice(p.price)}/${p.unit}`;
+      copyText(text, '已复制参数，可直接粘贴至设计方案');
+    }
+
+    function toggleSelection(pid, refreshSecondary = null) {
+      const idx = state.selectionIds.indexOf(pid);
+      if (idx >= 0) {
+        state.selectionIds.splice(idx, 1);
+        showToast('已移出选品清单');
+      } else {
+        state.selectionIds.push(pid);
+        showToast('已加入我的选品清单');
+      }
+      syncBadges();
+      renderActiveTab();
+      if (refreshSecondary === false) openProductDetail(pid, false);
+      else if (refreshSecondary === true) openProductDetail(pid, true);
+    }
+
+    function toggleFavorite(pid, isSecondary) {
+      const idx = state.favoriteIds.indexOf(pid);
+      if (idx >= 0) {
+        state.favoriteIds.splice(idx, 1);
+        showToast('已取消收藏');
+      } else {
+        state.favoriteIds.push(pid);
+        showToast('已添加到我的收藏');
+      }
+      renderActiveTab();
+      openProductDetail(pid, isSecondary);
+    }
+
+    /* =========================================================================
+       15. 10秒实拍细节弹窗 / 预约看样 / 收藏与预约查看
+       ========================================================================= */
+    function openRawInspectionModal(pid) {
+      const p = findProductById(pid);
+      if (!p) return;
+
+      openModal(`
+        <div class="bg-[#1B1B1B] text-white">
+          <div class="px-4 py-3 flex items-center justify-between border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-coral"></span>
+              <span class="text-xs font-semibold">10秒原相机实拍质检</span>
+            </div>
+            <button onclick="closeModal()" class="text-white/75 hover:text-white text-sm">✕</button>
+          </div>
+
+          <div class="relative h-[190px] bg-[#242322] overflow-hidden">
+            ${renderArtSVG(p.svg, '4:3')}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none"></div>
+            <div class="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/55 text-[9px] font-mono text-white/95">
+              RAW · 无滤镜 · 杭州展厅现场实拍
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] text-white/90">
+                <span>近景材质肌理 · 边角工艺 · 成色实况</span>
+                <span class="font-mono">00:10</span>
+              </div>
+              <div class="h-1 w-full rounded-full bg-white/25 overflow-hidden">
+                <div class="h-full bg-coralPill rounded-full animate-video-progress"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white text-ink space-y-2.5">
+            ${p.inspect.map(item => `
+              <div class="p-2.5 rounded-xl bg-canvas border border-line text-[11px] leading-relaxed">
+                <span class="font-semibold text-coral">${item.label}：</span>
+                <span class="text-ink/90">${item.text}</span>
+              </div>
+            `).join('')}
+            <button onclick="closeModal(); openAdvisorChat('${p.id}')" class="w-full py-2.5 rounded-full bg-coral text-white text-xs font-semibold mt-1">
+              联系顾问实时连线看细节
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openBookingModal(pid) {
+      const p = findProductById(pid);
+      if (!p) return;
+      openModal(`
+        <div class="p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-ink">预约杭州展厅看样</h3>
+              <p class="text-[11px] text-muted mt-0.5 truncate max-w-[240px]">${p.title}</p>
+            </div>
+            <button onclick="closeModal()" class="text-muted text-sm">✕</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-[11px] text-muted">选择到访时间：</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="selectBookSlot(this,'今天 15:00')" class="book-slot py-2 rounded-xl border border-coral bg-coralTint text-coral text-[11px] font-medium">今天 15:00</button>
+              <button onclick="selectBookSlot(this,'明天 上午')" class="book-slot py-2 rounded-xl border border-line bg-canvas text-ink text-[11px]">明天 上午</button>
+              <button onclick="selectBookSlot(this,'明天 下午')" class="book-slot py-2 rounded-xl border border-line bg-canvas text-ink text-[11px]">明天 下午</button>
+            </div>
+          </div>
+
+          <input id="bookingNote" type="text" placeholder="备注：如是否带业主同行（选填）" class="w-full px-3 py-2 rounded-xl bg-canvas border border-line text-xs text-ink focus:outline-none focus:border-coral" />
+
+          <button onclick="confirmBooking('${p.id}')" class="w-full py-2.5 rounded-full bg-coral text-white text-xs font-semibold">
+            确认预约看样
+          </button>
+        </div>
+      `);
+      window.__selectedBookSlot = '今天 15:00';
+    }
+
+    function selectBookSlot(btn, val) {
+      window.__selectedBookSlot = val;
+      document.querySelectorAll('.book-slot').forEach(el => {
+        el.className = 'book-slot py-2 rounded-xl border border-line bg-canvas text-ink text-[11px]';
+      });
+      btn.className = 'book-slot py-2 rounded-xl border border-coral bg-coralTint text-coral text-[11px] font-medium';
+    }
+
+    function confirmBooking(pid) {
+      const p = findProductById(pid);
+      if (!p) return;
+      state.bookings.unshift({
+        id: 'BK-' + (state.bookings.length + 1),
+        productTitle: p.title,
+        location: p.stock.includes('滨江') ? '杭州滨江区展厅' : '杭州西湖区古墩路展厅',
+        dateText: window.__selectedBookSlot || '明天 上午',
+        status: '待展厅确认'
+      });
+      closeModal();
+      renderActiveTab();
+      showToast('看样预约已提交，顾问将尽快确认');
+    }
+
+    function openFavoritesModal() {
+      const favs = state.favoriteIds.map(id => findProductById(id)).filter(Boolean);
+      openModal(`
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-line pb-2.5">
+            <h3 class="text-sm font-semibold text-ink">我的收藏（${favs.length}）</h3>
+            <button onclick="closeModal()" class="text-muted text-sm">✕</button>
+          </div>
+          <div class="space-y-2.5 max-h-[320px] overflow-y-auto no-scrollbar">
+            ${favs.length === 0
+              ? `<div class="py-8 text-center text-xs text-muted">暂无收藏商品</div>`
+              : favs.map(p => `
+                  <div onclick="closeModal(); openProductDetail('${p.id}')" class="flex items-center gap-3 p-2 rounded-xl bg-canvas border border-line cursor-pointer">
+                    <div class="w-12 h-10 rounded-lg overflow-hidden shrink-0">${renderArtSVG(p.svg, '4:3')}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs font-medium text-ink truncate">${p.title}</div>
+                      <div class="text-[10px] text-muted truncate">${p.dimensions}</div>
+                    </div>
+                    <div class="text-xs font-bold ${p.isSpecial ? 'text-coral' : 'text-ink'} tabular-nums">${fmtPrice(p.price)}</div>
+                  </div>
+                `).join('')
+            }
+          </div>
+        </div>
+      `);
+    }
+
+    function openBookingsModal() {
+      openModal(`
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-line pb-2.5">
+            <h3 class="text-sm font-semibold text-ink">预约看样记录（${state.bookings.length}）</h3>
+            <button onclick="closeModal()" class="text-muted text-sm">✕</button>
+          </div>
+          <div class="space-y-2.5 max-h-[320px] overflow-y-auto no-scrollbar">
+            ${state.bookings.map(b => `
+              <div class="p-3 rounded-xl bg-canvas border border-line space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-ink truncate">${b.productTitle}</span>
+                  <span class="text-[10px] text-coral font-medium shrink-0">${b.status}</span>
+                </div>
+                <div class="text-[11px] text-muted">${b.location} · ${b.dateText}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       16. 专属选品顾问实时对话（自动附带商品卡/选品清单 + 600ms 真人响应）
+       ========================================================================= */
+    function openAdvisorChat(productId = null, brandName = null) {
+      document.getElementById('advisorDrawer').classList.remove('hidden');
+
+      if (productId) {
+        const p = findProductById(productId);
+        if (p) {
+          state.chatMessages.push({
+            sender: 'designer',
+            productCard: p,
+            text: `小陈，帮我查下这款「${p.title}」杭州展厅现在还有现货吗？`,
+            time: getNowHHMM()
+          });
+          renderAdvisorMessages();
+
+          setTimeout(() => {
+            state.chatMessages.push({
+              sender: 'advisor',
+              text: `林设计师您好！刚帮您核实过，「${p.title}」（${p.dimensions}）目前是${p.stock}，参考价 ${fmtPrice(p.price)}/${p.unit}。您看方便的话，我马上给您拍一段 10 秒自然光细节视频，或者帮您直接约明天去展厅看实物？`,
+              time: getNowHHMM()
+            });
+            renderAdvisorMessages();
+          }, 600);
+          return;
+        }
+      } else if (brandName) {
+        state.chatMessages.push({
+          sender: 'designer',
+          text: `小陈，帮我看下「${brandName}」近期有哪些特价样货和工程现货？`,
+          time: getNowHHMM()
+        });
+        renderAdvisorMessages();
+
+        setTimeout(() => {
+          state.chatMessages.push({
+            sender: 'advisor',
+            text: `好的林设计师！「${brandName}」本周杭州展厅刚整理出一批特价清样与同批工程余货，您告诉我项目大概的面积或尺寸需求，我帮您直接配好型号和现货报价表发过来。`,
+            time: getNowHHMM()
+          });
+          renderAdvisorMessages();
+        }, 600);
+        return;
+      }
+
+      renderAdvisorMessages();
+    }
+
+    function sendSelectionListToAdvisor() {
+      const items = state.selectionIds.map(id => findProductById(id)).filter(Boolean);
+      if (!items.length) return showToast('请先添加商品到选品清单');
+      const total = items.reduce((s, p) => s + p.price, 0);
+
+      document.getElementById('advisorDrawer').classList.remove('hidden');
+      state.chatMessages.push({
+        sender: 'designer',
+        listCard: { count: items.length, total, titles: items.map(p => p.title) },
+        text: `小陈，这是我刚配好的 ${items.length} 件选品清单，麻烦帮我统一核查一下杭州现货和送装档期。`,
+        time: getNowHHMM()
+      });
+      renderAdvisorMessages();
+
+      setTimeout(() => {
+        state.chatMessages.push({
+          sender: 'advisor',
+          text: `收到您的 ${items.length} 件选品清单（合计参考 ${fmtPrice(total)}）！我这边立刻逐一跟对应展厅核对现货与成色，10 分钟内给您整理好一整套看样路线和杭州同城拼车送装方案。`,
+          time: getNowHHMM()
+        });
+        renderAdvisorMessages();
+      }, 600);
+    }
+
+    function renderAdvisorMessages() {
+      const box = document.getElementById('advisorMessages');
+      box.innerHTML = state.chatMessages.map(m => {
+        if (m.sender === 'advisor') {
+          return `
+            <div class="flex items-start gap-2">
+              <div class="w-7 h-7 rounded-full bg-ink text-white text-[10px] font-semibold flex items-center justify-center shrink-0 mt-0.5">陈</div>
+              <div class="max-w-[78%] space-y-1">
+                <div class="bg-white border border-line rounded-2xl rounded-tl-sm px-3 py-2 text-[12px] text-ink leading-relaxed shadow-xs">${m.text}</div>
+                <div class="text-[9px] text-muted pl-1 tabular-nums">${m.time}</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="flex flex-col items-end space-y-1">
+            ${m.productCard ? `
+              <div class="max-w-[82%] bg-white border border-line rounded-2xl p-2 flex items-center gap-2.5 shadow-sm">
+                <div class="w-12 h-10 rounded-lg overflow-hidden shrink-0">${renderArtSVG(m.productCard.svg, '4:3')}</div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-ink truncate">${m.productCard.title}</div>
+                  <div class="text-[10px] text-coral font-bold tabular-nums mt-0.5">${fmtPrice(m.productCard.price)}/${m.productCard.unit} · ${m.productCard.dimensions}</div>
+                </div>
+              </div>
+            ` : ''}
+            ${m.listCard ? `
+              <div class="max-w-[82%] bg-white border border-line rounded-2xl p-3 space-y-1.5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-[11px] font-semibold text-ink">设计师选品清单（${m.listCard.count}件）</span>
+                  <span class="text-[11px] font-bold text-coral tabular-nums">${fmtPrice(m.listCard.total)}</span>
+                </div>
+                <div class="text-[10px] text-muted space-y-0.5">
+                  ${m.listCard.titles.slice(0, 3).map((t, i) => `<div class="truncate">${i + 1}. ${t}</div>`).join('')}
+                  ${m.listCard.titles.length > 3 ? `<div>等共 ${m.listCard.titles.length} 件商品...</div>` : ''}
+                </div>
+              </div>
+            ` : ''}
+            <div class="max-w-[78%] bg-coral text-white rounded-2xl rounded-tr-sm px-3 py-2 text-[12px] leading-relaxed">${m.text}</div>
+            <div class="text-[9px] text-muted pr-1 tabular-nums">${m.time}</div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickAdvisorText(text) {
+      document.getElementById('advisorInput').value = text;
+      sendAdvisorMessage();
+    }
+
+    function sendAdvisorMessage() {
+      const input = document.getElementById('advisorInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      state.chatMessages.push({ sender: 'designer', text, time: getNowHHMM() });
+      renderAdvisorMessages();
+
+      setTimeout(() => {
+        let reply = '收到林设计师！我马上帮您向杭州展厅与品牌方核实，几分钟内把准确库存、实拍细节和同城配送方案发给您。';
+        if (text.includes('视频')) {
+          reply = '没问题，我已经联系展厅现场同事用原相机拍 10 秒自然光近景视频，重点拍材质纹路和边角收口，马上发过来。';
+        } else if (text.includes('送装') || text.includes('配送')) {
+          reply = '杭州主城及周边（西湖、滨江、余杭、萧山、富阳等）均支持次日专车送货入户，家具与样柜也可一并安排专业师傅上门安装。';
+        } else if (text.includes('看样') || text.includes('现货')) {
+          reply = '目前展厅有现货在展的，明天上下午都可以接待看样。您确定好时间发我，我提前帮您留好接待专员。';
+        }
+        state.chatMessages.push({ sender: 'advisor', text: reply, time: getNowHHMM() });
+        renderAdvisorMessages();
+      }, 600);
+    }
+
+    function closeAdvisorChat() {
+      document.getElementById('advisorDrawer').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       17. 弹窗与浮层关闭控制 + 初始化
+       ========================================================================= */
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+    function closePrimarySheet() {
+      document.getElementById('primarySheet').classList.add('hidden');
+    }
+    function closeSecondarySheet() {
+      document.getElementById('secondarySheet').classList.add('hidden');
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.getElementById('advisorDrawer').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeAdvisorChat();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncBadges();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
